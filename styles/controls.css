@@ -1,0 +1,80 @@
+nav, .actions { display: flex; align-items: center; gap: calc(11 * var(--u)); }
+.glass, .small-action {
+  background: linear-gradient(145deg, #1a2841ec, #233451e0);
+  border: max(1px, 1.8 * var(--u)) solid #51739f;
+  border-radius: calc(12 * var(--u));
+  height: calc(57 * var(--u)); min-width: calc(59 * var(--u));
+  box-shadow: inset 0 1px 1px #badcff4d, 0 3px 7px #050e1f91;
+  font-size: calc(28 * var(--u)); font-weight: 750; color: #fff9ee;
+}
+.glass:hover:not(:disabled), .glass:focus-visible, .small-action:hover, .glass[aria-expanded=true] {
+  border-color: #a6caf5; background: linear-gradient(130deg, #405f89, #2f4870);
+}
+.glass:active:not(:disabled) { box-shadow: inset 0 2px 8px #0007; }
+.glass:disabled { color: #e4e6eec2; }
+#current { width: calc(235 * var(--u)); gap: .46em; font-variant-numeric: tabular-nums; }
+#current i { width: 0; border: .32em solid transparent; border-top-color: var(--cream); transform: translateY(24%); }
+#levels { margin-left: calc(22 * var(--u)); gap: .48em; padding: 0 .58em; }
+#phase-switch, .action { position: relative; }
+.actions { gap: calc(18 * var(--u)); margin-left: auto; }
+.action {
+  width: calc(89 * var(--u)); height: calc(74 * var(--u)); font-size: calc(35 * var(--u));
+  border-color: #7098ca; border-radius: calc(16 * var(--u));
+}
+.action::before { color: #fff5df; }
+.action svg { filter: drop-shadow(0 1px 1px #060e22a6); }
+.action::before, .action::after {
+  visibility: hidden; pointer-events: none; position: absolute; z-index: 3;
+  border: max(1px, 2.3 * var(--u)) solid #ada598; background: #1c1d20;
+}
+.action::before {
+  content: attr(aria-label); white-space: nowrap; bottom: calc(100% + 17 * var(--u));
+  font-size: calc(26 * var(--u)); font-weight: 700; padding: .08em .78em; border-radius: .72em;
+  box-shadow: 0 3px 9px #0009;
+}
+.action::after {
+  content: ""; width: calc(13 * var(--u)); height: calc(13 * var(--u));
+  bottom: calc(100% + 10.5 * var(--u)); transform: rotate(45deg); border-top: 0; border-left: 0;
+}
+#reset::before { right: calc(-12 * var(--u)); }
+@media (hover: hover) {
+  .action:hover::before, .action:hover::after { visibility: visible; }
+}
+#continue { background: #2b5661; border-color: #81c8b5; margin-right: calc(20 * var(--u)); }
+#continue:hover { background: #3c7479; border-color: #a7e8d4; }
+.small-action { min-height: calc(67 * var(--u)); height: auto; font-size: calc(23 * var(--u)); padding: .22em .72em; }
+#completion { align-self: center; display: flex; gap: .4em; font-weight: 700; font-size: calc(23 * var(--u)); color: #a7e8d4; }
+.popup {
+  background: #152640fa; color: #fff4e0;
+  border: max(1px, 2 * var(--u)) solid #5477a1; border-radius: .75em;
+  box-shadow: 0 6px 24px #02071885, inset 0 1px 2px #ffffff30;
+  padding: .55em; font-size: clamp(15px, 24 * var(--u), 32px);
+}
+header { z-index: 3; }
+#shortcuts { position: absolute; top: calc(100% + .45em); right: 0; min-width: 15em; max-height: 65dvh; overflow-y: auto; }
+.phase-link { width: 100%; padding: .56em .62em; gap: .75em; justify-content: flex-start; border-radius: .45em; font-weight: 700; }
+.phase-link:hover, .phase-link:focus-visible { background: #35577c; }
+.phase-link[aria-current=step] { background: #2c4668; color: #ffdc8a; }
+.phase-link span { color: #b9cde4; font-size: .8em; font-weight: 500; text-align: left; }
+.phase-link svg { margin-left: auto; width: 1em; color: #a6efd6; }
+#catalog { width: min(92vw, 23em); padding: 1em 1.2em; }
+#catalog::backdrop { background: #08142380; }
+.dialog-head, .language-choice { display: flex; justify-content: space-between; align-items: center; }
+.dialog-head { margin-bottom: .7em; }
+.dialog-head h2 { font-size: 1.25em; }
+#close { width: 1.8em; height: 1.8em; border-radius: .4em; }
+#close:hover { background: #fff2; }
+#world-list h3 { font-size: 1em; margin-bottom: .2em; color: #b4e8e6; }
+#world-list p { font-size: .84em; margin-bottom: .6em; }
+.language-choice { padding-top: .8em; border-top: 1px solid #4d6686; margin-top: .6em; font-size: .8em; color: #d1dfef; }
+.language-choice select { border: 1px solid #52759d; border-radius: .4em; padding: .25em; background: #192e4c; }
+@media (max-aspect-ratio: 6/5) {
+  #levels span { display: none; }
+  #levels { margin: 0; padding: 0 .5em; }
+  #current { width: calc(186 * var(--u)); }
+  #shortcuts { right: calc(-72 * var(--u)); }
+  .actions { gap: calc(12 * var(--u)); }
+  .action { min-width: 40px; min-height: 38px; }
+  #continue { margin-right: 0; }
+  #completion { font-size: calc(24 * var(--u)); }
+}

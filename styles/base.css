@@ -1,0 +1,43 @@
+@font-face {
+  font-family: Nunito;
+  src: url('../assets/fonts/nunito.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: SourceCode;
+  src: url('../assets/fonts/source-code-pro.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+:root {
+  --u: min(100vw / 1672, 100dvh / 845);
+  --mono: SourceCode, Consolas, monospace;
+  --cream: #fff0d6;
+  --gold: #ffcb57;
+  --line: #5375a4;
+  color-scheme: dark;
+  font-family: Nunito, 'Segoe UI', sans-serif;
+  background: #0d2339;
+  color: #fff8ef;
+  text-shadow: 0 1px 3px #071021b0;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, p, h1, h2, h3 { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; padding: 0; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-shadow: inherit; }
+button:disabled { cursor: default; }
+button:focus-visible, select:focus-visible { outline: 2px solid #ffda83; outline-offset: 3px; }
+button svg, #completion svg {
+  width: 1.2em; height: 1.2em; fill: none; stroke: currentColor;
+  stroke-width: 3.1; stroke-linecap: round; stroke-linejoin: round; flex: none;
+}
+button, select { touch-action: manipulation; }
+* { scrollbar-width: thin; scrollbar-color: #6380a2 transparent; }
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after { transition: none !important; }
+}
+@media (max-aspect-ratio: 6/5) {
+  :root { --u: min(100vw / 766, 100dvh / 1050); }
+}

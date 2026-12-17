@@ -1,0 +1,152 @@
+/* Keep the editable text, highlighted source and line numbers on the same grid. */
+.python-editor {
+  --py-row: calc(47 * var(--u));
+  --py-top: calc(8 * var(--u));
+  --py-indent: calc(21 * var(--u));
+  --py-rail: calc(97 * var(--u));
+  --py-gold: #ffc242;
+  --py-mint: #83f6ef;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  color: #fff9f3;
+  background: linear-gradient(108deg, #11213aeb, #10203be6 70%, #101f37ed);
+  border: max(1px, calc(1.3 * var(--u))) solid #54769b;
+  border-radius: calc(11 * var(--u));
+  box-shadow: inset 0 0 calc(16 * var(--u)) #040e2640;
+  text-align: left;
+  font: 500 calc(25.5 * var(--u))/var(--py-row) var(--mono);
+  font-variant-ligatures: none;
+  tab-size: 4;
+  white-space: pre;
+  scroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #607d9d #12233a;
+  isolation: isolate;
+}
+.python-editor:focus-visible {
+  outline: 2px solid var(--py-mint);
+  outline-offset: -2px;
+}
+.py-track {
+  display: grid;
+  grid-template-columns: var(--py-rail) 1fr;
+  min-width: 100%;
+  width: max-content;
+  min-height: 100%;
+}
+.py-gutter, .py-source {
+  padding-block: var(--py-top);
+  text-shadow: 0 calc(1 * var(--u)) calc(3 * var(--u)) #080e1d;
+}
+.py-gutter {
+  position: sticky;
+  z-index: 2;
+  left: 0;
+  background: linear-gradient(90deg, #0e1b30, #101e35);
+  border-right: max(1px, calc(1.3 * var(--u))) solid #385076;
+  text-align: right;
+  user-select: none;
+}
+.py-no, .py-line {
+  position: relative;
+  height: var(--py-row);
+  line-height: var(--py-row);
+  box-sizing: border-box;
+}
+.py-no {
+  padding-right: calc(19 * var(--u));
+  font-size: calc(26.5 * var(--u));
+}
+.py-source { position: relative; }
+.py-line { padding: 0 calc(12 * var(--u)) 0 var(--py-indent); }
+.py-blocks .py-line:not(.py-current, .py-error)::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(7 * var(--u));
+  z-index: -1;
+  border-radius: calc(10 * var(--u));
+  background: #b8beff05;
+  box-shadow: inset 0 0 0 1px #b8d3ff04;
+}
+.py-builtin, .py-keyword { color: #f9b1fc; }
+.py-string { color: var(--py-mint); }
+.py-number { color: #ffcd96; }
+.py-comment { color: #a1b2ca; }
+.py-no.py-future, .py-future .py-text,
+.py-locked .py-no:not(.py-current, .py-past),
+.py-locked .py-line:not(.py-current, .py-past) .py-text { opacity: .58; }
+
+.py-line.py-current { background: linear-gradient(90deg, #b67e2363, #c89e3867); }
+.py-no.py-current { background-color: #ae76253f; }
+.py-no.py-current::before {
+  content: "";
+  position: absolute;
+  left: calc(16 * var(--u));
+  top: 24%;
+  width: calc(29 * var(--u));
+  height: 52%;
+  background-color: var(--py-gold);
+  clip-path: polygon(0 36%, 54% 36%, 54% 0, 100% 50%, 54% 100%, 54% 64%, 0 64%);
+}
+.py-error {
+  background-color: #933f476e;
+  box-shadow: inset 0 -1px #f5969a;
+}
+.py-no.py-error { color: #ffd1c9; }
+
+.python-editor .py-message, .python-editor .py-area {
+  appearance: none;
+  box-sizing: border-box;
+  font: inherit;
+  font-variant-ligatures: none;
+  tab-size: inherit;
+  text-align: left;
+  padding: 0;
+  margin: 0;
+  border: none;
+  outline: none;
+  caret-color: white;
+}
+.python-editor .py-message {
+  color: inherit;
+  height: calc(40 * var(--u));
+  line-height: calc(40 * var(--u));
+  vertical-align: baseline;
+  padding: 0 .45ch;
+  max-width: 26ch;
+  border-radius: calc(7 * var(--u));
+  background: #24718152;
+  box-shadow: inset 0 0 0 1px #7bf3e1ae;
+}
+.python-editor .py-message:focus {
+  box-shadow: inset 0 0 0 2px #9fffe8;
+}
+.python-editor .py-area {
+  position: absolute;
+  top: calc(var(--py-top) + var(--py-first) * var(--py-row));
+  left: var(--py-indent);
+  width: calc(100% - var(--py-indent) - 2 * var(--u));
+  height: calc(100% - var(--py-top) - var(--py-first) * var(--py-row));
+  background: transparent;
+  color: transparent;
+  text-shadow: none;
+  resize: none;
+  white-space: pre;
+  overflow: hidden;
+}
+.py-area::selection {
+  color: transparent;
+  background: #70bdff66;
+}
+.python-editor:not(.py-locked) .py-editable {
+  box-shadow: inset calc(3 * var(--u)) 0 #68cece99;
+  background-color: #32777c21;
+}
+.python-editor:focus-within .py-editable:not(.py-error, .py-current) {
+  box-shadow: inset calc(3 * var(--u)) 0 var(--py-mint);
+}
+.python-editor .py-editable.py-error {
+  box-shadow: inset calc(3 * var(--u)) 0 #f5969a;
+  background-color: #933f476e;
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#112237">
+  <title>Pip's Trail</title>
+  <link rel="icon" href="./assets/pip.svg">
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/nunito.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/source-code-pro.woff2" crossorigin>
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/layout.css">
+  <link rel="stylesheet" href="./styles/controls.css">
+  <link rel="stylesheet" href="./styles/dialogue.css">
+  <link rel="stylesheet" href="./styles/editor.css">
+  <link rel="stylesheet" href="./src/worlds/01-night-crossing/theme.css">
+</head>
+<body>
+  <main id="game">
+    <section id="scene" aria-label="Travessia noturna">
+      <div id="speech" hidden>
+        <p id="message" aria-live="polite" dir="auto"></p>
+        <svg aria-hidden="true" viewBox="0 0 50 41"><path d="M18 0Q16 21 2 40Q29 28 48 0"/></svg>
+      </div>
+      <form id="reply" hidden autocomplete="off">
+        <div class="field">
+          <input id="answer" aria-describedby="answer-help" dir="auto" name="answer" enterkeyhint="send" spellcheck="false">
+          <button type="submit" id="submit"><svg aria-hidden="true"><use href="./assets/icons.svg#enter"/></svg></button>
+        </div>
+        <p id="answer-help"></p>
+      </form>
+      <div id="choices" role="group" hidden></div>
+    </section>
+    <header>
+      <h1><img src="./assets/pip.svg" alt="">Pip's Trail</h1>
+      <nav>
+        <button class="glass" id="previous"><svg aria-hidden="true"><use href="./assets/icons.svg#left"/></svg></button>
+        <div id="phase-switch">
+          <button id="current" class="glass" aria-expanded="false" aria-controls="shortcuts"><span></span><i></i></button>
+          <div id="shortcuts" class="popup" hidden></div>
+        </div>
+        <button class="glass" id="next"><svg aria-hidden="true"><use href="./assets/icons.svg#right"/></svg></button>
+        <button class="glass" id="levels" aria-haspopup="dialog"><svg aria-hidden="true"><use href="./assets/icons.svg#levels"/></svg><span></span></button>
+      </nav>
+    </header>
+    <section class="ide" aria-label="Python">
+      <h2 id="objective"></h2>
+      <div id="editor"></div>
+      <div id="hint" role="status"></div>
+      <footer>
+        <button id="starter" class="small-action" hidden></button>
+        <div id="completion" hidden>
+          <svg aria-hidden="true"><use href="./assets/icons.svg#check"/></svg>
+          <span></span>
+        </div>
+        <div class="actions">
+          <button id="continue" class="glass action" hidden><svg aria-hidden="true"><use href="./assets/icons.svg#right"/></svg></button>
+          <button id="run" class="glass action" hidden><svg aria-hidden="true"><use href="./assets/icons.svg#run"/></svg></button>
+          <button id="step" class="glass action"><svg aria-hidden="true"><use href="./assets/icons.svg#step"/></svg></button>
+          <button id="reset" class="glass action"><svg aria-hidden="true"><use href="./assets/icons.svg#reset"/></svg></button>
+        </div>
+      </footer>
+    </section>
+  </main>
+  <dialog id="catalog" class="popup" aria-labelledby="catalog-title">
+    <div class="dialog-head">
+      <h2 id="catalog-title"></h2>
+      <button id="close"><svg aria-hidden="true"><use href="./assets/icons.svg#close"/></svg></button>
+    </div>
+    <div id="world-list"></div>
+    <div class="language-choice">
+      <label for="language"></label>
+      <select id="language">
+        <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+        <option value="en" lang="en">English</option>
+      </select>
+    </div>
+  </dialog>
+  <noscript>Ative o JavaScript para jogar Pip's Trail.</noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
