@@ -55,7 +55,7 @@ O jogador pode ler a explicação antes de avançar. A linha ativa permanece des
 | Linha | Explicação no rodapé da IDE | Interação no cenário |
 | --- | --- | --- |
 | **1** | “`print()` mostra informações. O texto entre aspas é a mensagem.” | Ao acionar **Passo**, o jogador vê o balão “Olá! Eu sou a Pip.” |
-| **2** | “`input()` faz uma pergunta e espera sua resposta. Aqui, `nome` guarda o que você digitar.” | Pip pergunta “Como posso te chamar?” em um balão pequeno. Surge um campo de resposta com a dica “Pressione Enter para responder.” logo abaixo, fora do balão. A execução aguarda a confirmação nessa linha. |
+| **2** | “`input()` faz uma pergunta e espera sua resposta. Aqui, `nome` guarda o que você digitar.” | A pergunta “Como posso te chamar?” aparece junto ao campo de resposta, com a dica “Pressione Enter para responder.” logo abaixo. O balão anterior desaparece. A execução aguarda a confirmação nessa linha. |
 | **3** | “A vírgula separa o que queremos mostrar. Primeiro vem a saudação. Depois vem a resposta que você deu.” | Ao avançar com **Passo**, o jogador vê a saudação de Pip. Se escreveu “Lucas”, o balão mostra “Muito prazer, Lucas”. |
 
 Enquanto Pip aguarda a resposta, a linha 1 mantém o contraste normal. Uma seta amarela na margem e uma faixa âmbar translúcida destacam a linha 2. A linha 3 permanece legível, com contraste reduzido e as cores da sintaxe preservadas.
@@ -69,26 +69,57 @@ A abertura dá origem a dois usos da mesma resposta.
 | Onde | O que acontece com a resposta “Lucas” |
 | --- | --- |
 | Programa desta fase | A segunda linha associa `nome` ao texto digitado. A terceira usa `nome` para compor a saudação. |
-| Memória narrativa do jogo | O jogo guarda o nome ou apelido em `localStorage`. Pip pode dizer “Que bom que voltou, Lucas!” em uma conversa posterior. |
+| Memória narrativa do jogo | O jogo guarda o nome ou apelido em `localStorage`. O nome fica disponível para o contexto das atividades. |
 
-A fala de reencontro é um exemplo narrativo. Ela não cria uma variável `nome` em outro programa. Se o jogador pular a apresentação, Pip pode tratá-lo por “Jogador” em português ou pelo equivalente no idioma escolhido. Esse valor padrão é da narrativa e não altera o resultado de `input` ou `print`.
+Ao retomar o jogo, a cena começa sem fala. O apelido salvo não cria uma variável em outro programa. Apenas a execução de `print()` produz um balão.
 
-## Ideias discutidas, ainda sem sequência definida
+## Fases seguintes do primeiro nível
 
-A quantidade, a ordem e a distribuição das atividades em fases e níveis continuam abertas. Os nomes na tabela servem apenas para identificar ideias de roteiro durante o planejamento.
+### 1.2 — Investigar
 
-### Possíveis retomadas da conversa no primeiro nível
+Na margem do riacho, o eco repete a pergunta de Pip. O jogador transforma a repetição em uma resposta sobre o que vê no cenário.
 
-| Ideia | Etapas consideradas | Situação |
-| --- | --- | --- |
-| **Do seu jeito** | Investigar | Pip pergunta como o jogador cumprimenta os amigos. Apenas o texto da saudação inicial fica editável. |
-| **Pip esqueceu meu nome!** | Prever → Executar | O jogador lê uma versão com `print("Muito prazer, nome")`, escolhe um balão no cenário e testa a previsão com o mesmo código. |
-| **Ajudando Pip a lembrar** | Investigar → Modificar | Depois de observar que Pip diz a palavra “nome”, o jogador procura como fazê-la usar a resposta de cada pessoa. |
-| **Conhecendo você melhor** | Criar | O jogador escreve um pequeno programa que pergunta e apresenta outra informação. A escolha de uma eventual preferência para uso narrativo continua aberta. |
+```python
+print("O que brilha na margem?")
+print("O que brilha na margem?")
+```
 
-No exemplo de previsão, supondo que a resposta à pergunta seja “Lucas”, os balões possíveis seriam “Muito prazer, Lucas”, “Muito prazer, nome” e “Muito prazer,”. A resposta correta para o trecho com `nome` dentro das aspas é “Muito prazer, nome”. O jogador pode acompanhar a execução qualquer que tenha sido sua escolha.
+Só o texto do segundo `print()` pode mudar. Ao usar **Passo** duas vezes, o jogador vê a pergunta original e, abaixo, sua resposta. A luz da lanterna revela uma pista na pedra.
 
-### Possibilidades para o restante do mundo
+### 1.3 — Prever e executar
+
+Pip lê a pista iluminada pela lanterna. O jogador escolhe uma das saídas possíveis antes de testar o programa com **Passo**.
+
+```python
+pista = "luz"
+print("Siga a", pista)
+```
+
+| Previsão | O que observar ao conferir |
+| --- | --- |
+| Siga a pista | Fora das aspas, `pista` indica o valor “luz”. |
+| Siga a luz | É a saída do programa. O texto e o valor de `pista` aparecem com um espaço entre eles. |
+| Siga a, luz | A vírgula separa as partes no código. O separador padrão da saída é um espaço. |
+
+A escolha permanece visível em um cartão e o balão mostra a saída real. O jogo guarda a escolha por fase. Após a execução, **Passo** volta às opções. **Reiniciar** também permite escolher de novo. Qualquer previsão permite concluir a atividade.
+
+### 1.4 — Modificar
+
+A luz revela as pedras que formam o caminho. Pip precisa juntar a pista anterior e a informação sobre o caminho em uma única fala.
+
+```python
+pista = "Siga a luz"
+caminho = "pelas pedras"
+print("pista", "caminho")
+```
+
+As duas primeiras linhas ficam protegidas e escurecidas. A partir da terceira linha, o jogador já pode editar o código. Uma solução é `print(pista, caminho)`. A saída esperada é “Siga a luz pelas pedras”. Uma segunda execução isolada troca os dois valores para verificar se a solução os utiliza.
+
+### 1.5 — Criar
+
+Pip e o jogador combinam um sinal de partida. O jogador cria um programa que pergunta qual será o sinal e exibe a resposta. Pip termina o nível pronta para atravessar.
+
+## Possibilidades para o restante do mundo
 
 A conversa inicial pode levar à travessia do riacho. Entre os assuntos já levantados estão a escolha das palavras, o papel das aspas, a ordem das informações separadas por vírgulas, o uso de respostas e a composição de mensagens. Esses assuntos ainda não constituem uma lista de níveis.
 
