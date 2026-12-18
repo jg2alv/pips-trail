@@ -15,18 +15,31 @@ test('a numeração distingue nível e fase, com identificadores independentes d
   }
 });
 
-test('uma previsão incorreta permite concluir a fase e comparar as falas', () => {
+test('cada alternativa incorreta permite avançar e explica o engano correspondente', () => {
   const {phase, world} = route[2];
-  const copy = world.texts['pt-BR'];
-  const output = copy.choices[1] + '\n';
-  assert.deepEqual(phase.evaluate({predicted:copy.choices[0],output}), {ok:true,hint:'compare'});
-  assert.equal(phase.evaluate({predicted:copy.choices[1],output}).hint, 'predicted');
+  for (const copy of Object.values(world.texts)) {
+    const output = copy.choices.find(option => option.id === 'value').label + '\n';
+    const reasons = new Set();
+    for (const prediction of copy.choices) {
+      const result = phase.evaluate({ prediction, output });
+      assert.equal(result.ok, true);
+      assert.equal(result.correct, prediction.id === 'value');
+      if (!result.correct) {
+        const reason = copy[result.hint](prediction);
+        assert.ok(reason);
+        reasons.add(reason);
+      } else assert.ok(copy[result.hint]);
+    }
+    assert.equal(reasons.size, 2);
+  }
 });
 
-test('só os dados da narrativa e do progresso voltam em uma visita posterior', () => {
+test('a escolha de previsão e o progresso voltam em uma visita posterior', () => {
   const items = new Map();
   const storage = {getItem: k => items.get(k), setItem: (k,v) => items.set(k,v)};
   const data = { name: 'André', last: route[3].id, completed: [route[1].id], locale: 'en' };
+  assert.deepEqual(loadProgress(storage).predictions, {});
+  data.predictions = { [route[2].id]: 'comma' };
   saveProgress(data,storage);
   assert.deepEqual(loadProgress(storage),data);
   assert.equal(loadProgress({getItem:()=>'{'}).last,'');

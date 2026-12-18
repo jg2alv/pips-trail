@@ -44,7 +44,7 @@ O ciclo PRIMM acontece **dentro do nível**, em torno do conceito trabalhado. Um
 | **Modificar** (*Modify*) | Completar, reescrever ou corrigir um trecho. | Editor de texto com regiões editáveis delimitadas. | **Passo** e **Reiniciar**. |
 | **Criar** (*Make*) | Escrever livremente uma solução. | Editor inicialmente vazio, com sugestões nas linhas do exemplo. | **Executar**, **Passo** e **Reiniciar**. |
 
-Após uma previsão, o jogador pode testar a hipótese imediatamente com o mesmo programa e cenário, mesmo quando erra. A comparação entre o que esperava e o que aconteceu faz parte da atividade.
+Após uma previsão, o jogador pode testar a hipótese imediatamente com o mesmo programa e cenário, mesmo quando erra. A escolha permanece visível em um cartão separado da fala de Pip. Ao fim da execução, o jogo compara a previsão com a saída real e indica se houve acerto. Quando há divergência, a explicação mostra por que a alternativa escolhida difere da saída. **Reiniciar** permite prever de novo.
 
 ### Dos blocos ao editor de texto
 
@@ -98,7 +98,7 @@ A IDE trabalha com um único arquivo, `trilha.py`. O código começa diretamente
 
 Ao entrar no jogo, o jogador recebe dicas curtas junto aos elementos da fase aberta. A primeira sequência explica a interface e as ações disponíveis. Cada nova etapa do PRIMM apresenta apenas as interações que ainda não foram explicadas na sessão, mesmo que o jogador pule fases ou retome o jogo em outro ponto.
 
-Quando uma ação aparece só depois de outra, a dica espera pelo controle correspondente. Por exemplo, em Prever, a dica de **Passo** aguarda a escolha de um balão. Em Modificar, o trecho editável ganha destaque quando a edição é liberada.
+Quando uma ação aparece só depois de outra, a dica espera pelo controle correspondente. Por exemplo, em Prever, a dica de **Passo** aguarda a escolha de uma alternativa. Em Modificar, o trecho editável ganha destaque quando a edição é liberada.
 
 **Próxima** avança uma dica. **Entendi** encerra a sequência atual e mantém as dicas das próximas etapas. **Pular todas** ou **Esc** dispensa toda a ajuda inicial pelo restante da sessão da aba. O navegador registra as dicas em `sessionStorage`, separadamente do progresso. Recarregar a página preserva esse registro. Uma nova sessão permite rever as dicas.
 
@@ -112,7 +112,7 @@ O botão **Executar** aparece somente em Criar. Em Executar, Investigar e Modifi
 
 | Interação | O que acontece no cenário | Como o jogador faz uma previsão |
 | --- | --- | --- |
-| **Comunicação** | A saída de `print` aparece em um balão de Pip. A pergunta de `input` aparece em um balão acompanhado de um campo para responder. | Escolhe um dos balões com falas possíveis. |
+| **Comunicação** | Somente `print()` produz balões de Pip. A pergunta de `input()` aparece junto ao campo de resposta. | Escolhe uma das opções de saída no cenário. |
 | **Movimentação** | Pip percorre o cenário à medida que o programa avança. | Seleciona a posição em que acredita que Pip vai parar. |
 
 Essas duas interações delimitam o escopo atual. A conversa ocorre no próprio cenário, sem terminal separado. Novas mecânicas ficam para discussão futura.
@@ -127,13 +127,14 @@ O jogo funciona no navegador, com HTML, CSS e JavaScript, para hospedagem estát
 
 | Dados persistentes | Uso pelo jogo |
 | --- | --- |
-| Nome ou apelido | Pip pode se dirigir ao jogador em falas narrativas posteriores. |
+| Nome ou apelido | Pode personalizar o contexto da atividade. |
+| Previsão por fase | Retomar a escolha ao trocar de idioma, navegar ou recarregar a página. |
 | Mundo, nível e fase visitados, além das atividades concluídas | Retomar a última fase e indicar o progresso na navegação. |
 | Respostas e preferências selecionadas por sua relevância narrativa | Personalizar diálogos posteriores sem repetir a pergunta. |
 
 **O programa de cada exercício tem seu próprio ambiente de execução.** Os nomes definidos pelo jogador seguem as regras de Python e não atravessam fases. O jogo pode guardar uma resposta específica para a narrativa sem salvar o ambiente Python ou introduzir variáveis especiais em outro exercício.
 
-Uma fala narrativa pode usar o nome lembrado por Pip. Uma fala produzida por `print` deve mostrar o resultado do programa atual. Se o jogador pulou uma pergunta, a narrativa usa um valor padrão no idioma selecionado, como “Jogador” em português ou “Player” em inglês.
+O contexto narrativo e as orientações ficam fora dos balões, inclusive na abertura da fase e no retorno ao jogo.
 
 ## Escopo e decisões em aberto
 

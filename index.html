@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="./styles/base.css">
   <link rel="stylesheet" href="./styles/layout.css">
   <link rel="stylesheet" href="./styles/controls.css?v=2">
-  <link rel="stylesheet" href="./styles/dialogue.css">
+  <link rel="stylesheet" href="./styles/dialogue.css?v=3">
   <link rel="stylesheet" href="./styles/editor.css">
   <link rel="stylesheet" href="./styles/tour.css">
   <link rel="stylesheet" href="./src/worlds/01-night-crossing/theme.css?v=2">
@@ -25,13 +25,18 @@
         <svg aria-hidden="true" viewBox="0 0 50 41"><path d="M18 0Q16 21 2 40Q29 28 48 0"/></svg>
       </div>
       <form id="reply" hidden autocomplete="off">
+        <p id="prompt" dir="auto" hidden></p>
         <div class="field">
-          <input id="answer" aria-describedby="answer-help" dir="auto" name="answer" enterkeyhint="send" spellcheck="false">
+          <input id="answer" aria-describedby="prompt answer-help" dir="auto" name="answer" enterkeyhint="send" spellcheck="false">
           <button type="submit" id="submit"><svg aria-hidden="true"><use href="./assets/icons.svg#enter"/></svg></button>
         </div>
         <p id="answer-help"></p>
       </form>
       <div id="choices" role="group" hidden></div>
+      <div id="prediction" role="status" hidden>
+        <span></span>
+        <strong dir="auto"></strong>
+      </div>
     </section>
     <header>
       <h1><img src="./assets/pip.svg" alt="">Pip's Trail</h1>
@@ -105,8 +110,18 @@
     {
       "imports": {
         "./src/ui/navigator.js": "./src/ui/navigator.js?v=2",
-        "./locales/pt-BR.js": "./locales/pt-BR.js?v=2",
-        "./locales/en.js": "./locales/en.js?v=2"
+        "./src/worlds/01-night-crossing/levels/01-hello-world/phases/02-greeting.js": "./src/worlds/01-night-crossing/levels/01-hello-world/phases/02-greeting.js?v=3",
+        "./src/worlds/01-night-crossing/levels/01-hello-world/phases/03-prediction.js": "./src/worlds/01-night-crossing/levels/01-hello-world/phases/03-prediction.js?v=3",
+        "./src/editor/permissions.js": "./src/editor/permissions.js?v=3",
+        "./src/editor/editor.js": "./src/editor/editor.js?v=3",
+        "./src/core/progress.js": "./src/core/progress.js?v=3",
+        "./src/primm/predict.js": "./src/primm/predict.js?v=3",
+        "./src/core/game.js": "./src/core/game.js?v=3",
+        "./src/ui/dialogue.js": "./src/ui/dialogue.js?v=3",
+        "./locales/pt-BR.js": "./locales/pt-BR.js?v=3",
+        "./locales/en.js": "./locales/en.js?v=3",
+        "./src/worlds/01-night-crossing/locales/pt-BR.js": "./src/worlds/01-night-crossing/locales/pt-BR.js?v=3",
+        "./src/worlds/01-night-crossing/locales/en.js": "./src/worlds/01-night-crossing/locales/en.js?v=3"
       }
     }
   </script>

@@ -4,6 +4,8 @@ export function dialogue(onAnswer, onPrediction) {
   const choices = document.querySelector('#choices');
   const form = document.querySelector('#reply');
   const input = document.querySelector('#answer');
+  const prompt = document.querySelector('#prompt');
+  const prediction = document.querySelector('#prediction');
 
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -14,7 +16,8 @@ export function dialogue(onAnswer, onPrediction) {
 
   return {
     reset(labels) {
-      bubble.hidden = choices.hidden = form.hidden = true;
+      bubble.hidden = choices.hidden = form.hidden = prediction.hidden = true;
+      text.textContent = prompt.textContent = '';
       input.value = '';
       input.setAttribute('aria-label', labels.answer);
       document.querySelector('#submit').setAttribute('aria-label', labels.submit);
@@ -27,23 +30,30 @@ export function dialogue(onAnswer, onPrediction) {
       bubble.hidden = !message;
       text.scrollTop = 0;
     },
-    ask(prompt, sample) {
-      this.speak(prompt.trimEnd());
-      input.value = sample ?? '';
-      input.readOnly = sample !== undefined;
+    ask(question) {
+      bubble.hidden = true;
+      text.textContent = '';
+      prompt.textContent = question.trimEnd();
+      prompt.hidden = !prompt.textContent;
+      input.value = '';
       form.hidden = false;
       input.focus();
     },
+    showPrediction(choice, label, correct) {
+      choices.hidden = true;
+      prediction.querySelector('span').textContent = label;
+      prediction.querySelector('strong').textContent = choice;
+      prediction.classList.toggle('correct', correct === true);
+      prediction.classList.toggle('incorrect', correct === false);
+      prediction.hidden = false;
+    },
     offer(options) {
       bubble.hidden = true;
-      choices.replaceChildren(...options.map((option, index) => {
+      choices.replaceChildren(...options.map(option => {
         const button = document.createElement('button');
         button.type = 'button';
-        button.textContent = option;
-        button.onclick = () => {
-          choices.hidden = true;
-          onPrediction(index);
-        };
+        button.textContent = option.label;
+        button.onclick = () => onPrediction(option);
         return button;
       }));
       choices.hidden = false;

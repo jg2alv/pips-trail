@@ -11,6 +11,8 @@ export function loadProgress(storage) {
   return {
     name: typeof saved?.name === 'string' ? saved.name : '',
     locale: saved?.locale === 'en' ? 'en' : 'pt-BR',
+    predictions: Object.fromEntries(Object.entries(saved?.predictions ?? {})
+      .filter(([, choice]) => typeof choice === 'string')),
     last: typeof saved?.last === 'string' ? saved.last : '',
     completed: Array.isArray(saved?.completed) ? saved.completed.filter(id => typeof id === 'string') : []
   };
