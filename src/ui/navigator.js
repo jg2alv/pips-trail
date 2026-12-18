@@ -9,7 +9,8 @@ export function navigatorUI(go, changeLanguage) {
   const previous = byId('previous');
   const next = byId('next');
   const levels = byId('levels');
-  const language = byId('language');
+  const languages = document.querySelector('.language-choice');
+  const flags = languages.querySelectorAll('button[data-locale]');
 
   function toggle(open) {
     quick.hidden = !open;
@@ -35,19 +36,24 @@ export function navigatorUI(go, changeLanguage) {
     if (event.target === catalog && (event.clientX < rect.left || event.clientX > rect.right ||
       event.clientY < rect.top || event.clientY > rect.bottom)) catalog.close();
   };
-  language.onchange = () => {
-    catalog.close();
-    changeLanguage(language.value);
-  };
+  for (const flag of flags) {
+    flag.onclick = () => {
+      if (flag.getAttribute('aria-pressed') !== 'true') changeLanguage(flag.dataset.locale);
+    };
+  }
+
+  function updateLanguage(locale, label) {
+    languages.setAttribute('aria-label', label);
+    for (const flag of flags) {
+      flag.setAttribute('aria-pressed', String(flag.dataset.locale === locale));
+    }
+  }
 
   function phaseButton(index, active, progress, ui) {
     const item = route[index];
     const btn = document.createElement('button');
     btn.className = 'phase-link';
     btn.textContent = ui.level + ' ' + item.number;
-    const stage = document.createElement('span');
-    stage.textContent = item.phase.stages.map(s => ui.stages[s]).join(' → ');
-    btn.append(stage);
     if (index === active) btn.setAttribute('aria-current', 'step');
     if (progress.completed.includes(item.id)) {
       btn.insertAdjacentHTML('beforeend', '<svg aria-hidden="true"><use href="./assets/icons.svg#check"/></svg>');
@@ -64,8 +70,6 @@ export function navigatorUI(go, changeLanguage) {
   return function update(index, progress, ui) {
     const selected = route[index];
     const caption = ui.level + ' ' + selected.number;
-    language.value = progress.locale;
-    document.querySelector('label[for=language]').textContent = ui.language;
     document.querySelector('nav').setAttribute('aria-label', ui.navigation);
     current.firstElementChild.textContent = caption;
     current.setAttribute('aria-label', caption + ', ' + ui.current);
@@ -96,5 +100,6 @@ export function navigatorUI(go, changeLanguage) {
       list.append(phaseButton(i, index, progress, ui));
       if (item.level === selected.level) quick.append(phaseButton(i, index, progress, ui));
     }
+    updateLanguage(progress.locale, ui.language);
   };
 }
