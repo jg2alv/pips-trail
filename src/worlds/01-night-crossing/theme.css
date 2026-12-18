@@ -1,9 +1,7 @@
-#scene {
-  background: url('./assets/stream.png') 21.6% 55.5% / cover no-repeat;
-}
-@media (max-aspect-ratio: 6/5) {
-  #scene { background-size: auto 115%; background-position: 12% 48%; }
-}
-@media (max-aspect-ratio: 6/5) and (min-aspect-ratio: 4/5) {
-  #scene { background-size: cover; background-position: 21.6% 56%; }
+#scene { background: #0d253d; }
+#crossing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
