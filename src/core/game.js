@@ -12,7 +12,7 @@ import { navigatorUI } from '../ui/navigator.js';
 import { advance } from '../primm/run.js';
 import { predict } from '../primm/predict.js';
 import { investigate } from '../primm/investigate.js';
-import { testAnotherName } from './verification.js';
+import { verifyOutput } from './verification.js';
 import { modify } from '../primm/modify.js';
 import { make } from '../primm/make.js';
 
@@ -28,7 +28,6 @@ export function startGame() {
     step: () => state.status === 'input' ? document.querySelector('#reply').requestSubmit() : execute(false),
     run: () => execute(true),
     reset: restart,
-    modify: editSection,
     continue: () => visit(index + 1)
   });
   let index, state, phase, text, ui;
@@ -38,7 +37,7 @@ export function startGame() {
   function render() {
     const allDone = route.filter(entry => entry.level === route[index].level)
       .every(entry => progress.completed.includes(entry.id));
-    update(state, ui, text, allDone);
+    update(state, ui, allDone);
   }
 
   function language(locale) {
@@ -49,14 +48,13 @@ export function startGame() {
 
   function rememberDraft() {
     if (!state || !editor.field) return;
-    drafts.set(key(), { mode: state.mode, code: editor.code });
+    drafts.set(key(), editor.code);
   }
 
   function visit(position, changingLanguage = false) {
     const entry = route[position];
     if (!entry) return;
     if (!changingLanguage) rememberDraft();
-    const returning = index === undefined && progress.last && progress.name;
     index = position;
     phase = entry.phase;
     ui = interfaceText[progress.locale];
@@ -68,23 +66,18 @@ export function startGame() {
     saveProgress(progress);
     state = {
       indexInLevel: entry.pi, last: index === route.length - 1,
-      mode: phase.initialMode ?? phase.stages[0], original: text[phase.source] ?? ''
+      mode: phase.stages[0]
     };
-    const draft = drafts.get(key());
-    if (state.mode === 'make') {
-      make(editor, draft?.code ?? state.original, text[phase.example]);
-    } else if (draft) {
-      state.mode = draft.mode;
-      editor.load(draft);
-    } else if (phase.stages[0] === 'investigate') {
-      investigate(state, editor, text);
-    } else {
-      editor.load({ mode: state.mode, code: state.original });
+    const code = drafts.get(key()) ?? text[phase.source] ?? '';
+    switch (state.mode) {
+      case 'make': make(editor, code, text[phase.example]); break;
+      case 'investigate': investigate(editor, code, phase.editableLine); break;
+      case 'modify': modify(editor, code, phase.editableLine); break;
+      default: editor.load({ mode: state.mode, code });
     }
     navigation(index, progress, ui);
-    restart();
-    if (returning && state.mode !== 'predict') scene.speak(text.welcome(progress.name));
-    tour.show(state.mode, ui.tips);
+    prepare();
+    tour.show(state.prediction ? 'run' : state.mode, ui.tips);
   }
 
   function cleanSlate() {
@@ -96,15 +89,25 @@ export function startGame() {
     editor.trace(null, state.executed);
     editor.error(null);
     scene.reset(ui);
+    if (state.prediction) scene.showPrediction(state.prediction.label, ui.prediction);
   }
 
   function restart() {
-    cleanSlate();
+    if (state.prediction) {
+      delete progress.predictions[progress.last];
+      saveProgress(progress);
+    }
+    prepare();
+  }
+
+  function prepare() {
     state.prediction = null;
-    const opening = text.messages[state.indexInLevel];
-    if (state.mode === 'predict') predict(scene, text);
-    else scene.speak(typeof opening === 'function' ? opening(progress.name || ui.name) : opening);
-    explain(state.mode === 'modify' ? text.modify : text.intro[state.indexInLevel]);
+    cleanSlate();
+    if (state.mode === 'predict') {
+      state.prediction = predict(scene, text.choices, progress.predictions[progress.last]);
+      if (state.prediction) scene.showPrediction(state.prediction.label, ui.prediction);
+    }
+    explain(state.prediction ? text.predictReady : text.intro[state.indexInLevel]);
     render();
   }
 
@@ -113,17 +116,11 @@ export function startGame() {
     render();
   }
 
-  function editSection() {
-    if (state.mode !== 'inspect') return;
-    cleanSlate();
-    explain(modify(state, editor, text));
-    render();
-    tour.show(state.mode, ui.tips);
-  }
-
   function choose(choice) {
-    state.prediction = text.choices[choice];
-    scene.speak('“' + state.prediction + '”');
+    state.prediction = choice;
+    progress.predictions[progress.last] = choice.id;
+    saveProgress(progress);
+    scene.showPrediction(choice.label, ui.prediction);
     explain(text.predictReady);
     render();
     document.querySelector('#step').focus({ preventScroll: true });
@@ -132,6 +129,11 @@ export function startGame() {
 
   function execute(automatic) {
     if (automatic && state.mode !== 'make') return;
+    if (state.mode === 'predict' && (state.status === 'ended' || state.status === 'error')) {
+      restart();
+      document.querySelector('#choices button')?.focus({ preventScroll: true });
+      return;
+    }
     if (state.status === 'paused') {
       state.automatic = automatic;
       resume();
@@ -154,9 +156,7 @@ export function startGame() {
   function resume() {
     const line = state.pending;
     if (state.mode === 'make') explain(text.makeRunning);
-    else if (line === 3 && ['predict', 'inspect'].includes(state.mode)) explain(text.literal);
-    else if (line >= 3 && state.mode === 'modify') explain(text.modify);
-    else explain(text.lines[line - 1] ?? text.makeRunning);
+    else explain(text[phase.hints ?? 'lines'][line - 1] ?? text.makeRunning);
     advance(state, editor, runtime);
     render();
   }
@@ -190,19 +190,16 @@ export function startGame() {
     state.answers.push(value);
     state.afterInput = '';
     state.status = 'running';
-    if (!state.automatic) explain(state.mode === 'make' ? text.makeRunning : text.ready);
+    if (!state.automatic) explain(phase.remember === 'name' ? text.ready : text.makeRunning);
     render();
     runtime.answer(value);
   }
 
   function finish() {
-    const result = phase.evaluate({
-      ...state, code: editor.code, predicted: state.prediction
-    });
-    if (result.checkName) {
-      // A saída também deve acompanhar uma resposta diferente da primeira.
+    const result = phase.evaluate({ ...state, code: editor.code }, text);
+    if (result.check) {
       state.status = 'testing';
-      verification = testAnotherName(editor.code, state.answers, valid => {
+      verification = verifyOutput(result.check, valid => {
         verification = null;
         complete(valid ? result : { ok: false, hint: 'retry' });
       });
@@ -220,6 +217,9 @@ export function startGame() {
       saveProgress(progress);
       navigation(index, progress, ui);
     }
+    if (state.prediction) {
+      scene.showPrediction(state.prediction.label, result.correct ? ui.correct : ui.incorrect, result.correct);
+    }
     const message = result.hint === 'lines' ? text.lines[2] : text[result.hint];
     explain(typeof message === 'function' ? message(state.prediction) : message);
     render();
@@ -231,9 +231,8 @@ export function startGame() {
       case 'output': output(event.text); break;
       case 'input':
         state.status = 'input';
-        scene.ask(event.prompt, phase.sampleInput ? text.sample : undefined);
-        explain(phase.sampleInput ? text.sampleReady :
-          state.mode === 'make' || state.active !== 2 ? text.makeInput : text.lines[1]);
+        scene.ask(event.prompt);
+        explain(phase.remember === 'name' ? text.lines[1] : text.makeInput);
         render();
         break;
       case 'done': finish(); break;

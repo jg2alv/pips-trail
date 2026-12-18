@@ -5,7 +5,6 @@ const editorTips = {
   run: ['read'],
   predict: ['read', 'predict'],
   investigate: ['editor', 'investigate'],
-  inspect: ['editor', 'investigate', 'modify'],
   modify: ['region'],
   make: ['make']
 };
