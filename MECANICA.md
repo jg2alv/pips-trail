@@ -40,9 +40,9 @@ O ciclo PRIMM acontece **dentro do nível**, em torno do conceito trabalhado. Um
 | --- | --- | --- | --- |
 | **Prever** (*Predict*) | Escolher no cenário a fala ou a posição final de Pip. | Blocos amplos, somente leitura. | Seleção direta da resposta. |
 | **Executar** (*Run*) | Acompanhar cada instrução e observar seu efeito. | Blocos por instrução, somente leitura. | **Passo** e **Reiniciar**. A execução contínua fica oculta. |
-| **Investigar** (*Investigate*) | Alterar partes de uma instrução e testar hipóteses. | Campos editáveis nos blocos. A estrutura de linhas é preservada. | **Executar**, **Passo** e **Reiniciar**. |
-| **Modificar** (*Modify*) | Completar, reescrever ou corrigir um trecho. | Editor de texto com regiões editáveis delimitadas. | **Executar**, **Passo** e **Reiniciar**. |
-| **Criar** (*Make*) | Escrever livremente uma solução. | Editor inicialmente vazio, com a opção **Usar código inicial**. | **Executar**, **Passo** e **Reiniciar**. |
+| **Investigar** (*Investigate*) | Alterar partes de uma instrução e testar hipóteses. | Campos editáveis nos blocos. A estrutura de linhas é preservada. | **Passo** e **Reiniciar**. |
+| **Modificar** (*Modify*) | Completar, reescrever ou corrigir um trecho. | Editor de texto com regiões editáveis delimitadas. | **Passo** e **Reiniciar**. |
+| **Criar** (*Make*) | Escrever livremente uma solução. | Editor inicialmente vazio, com sugestões nas linhas do exemplo. | **Executar**, **Passo** e **Reiniciar**. |
 
 Após uma previsão, o jogador pode testar a hipótese imediatamente com o mesmo programa e cenário, mesmo quando erra. A comparação entre o que esperava e o que aconteceu faz parte da atividade.
 
@@ -53,7 +53,7 @@ O programa permanece em **Python**, com sua sintaxe e indentação. Os blocos in
 - Em **Prever**, um laço e seu corpo podem formar um único bloco. Em **Executar**, as instruções internas ganham delimitação própria para acompanhar o fluxo.
 - Em **Investigar**, uma primeira atividade pode liberar apenas um valor. Outras podem oferecer campos de texto e números, alternância entre valores booleanos, menus de operadores e funções, escolha de variáveis disponíveis ou criação de um nome quando couber. Também é possível alterar limites de laços e adicionar, substituir ou remover argumentos. O jogador não pode inserir nem excluir linhas inteiras.
 - Em **Modificar**, os contornos dos blocos dão lugar ao editor convencional. O jogador pode adicionar, remover e reorganizar linhas dentro da região liberada. **Completar** preenche um trecho ausente. **Reescrever** adapta uma solução funcional a outro objetivo. **Corrigir** exige localizar e resolver um erro lógico.
-- Em **Criar**, todo o programa fica editável. O jogador escolhe se quer partir de um exemplo.
+- Em **Criar**, todo o programa fica editável. Cada linha vazia do exemplo mostra uma sugestão discreta. Ela desaparece ao digitar nessa linha e reaparece quando a linha volta a ficar vazia. Apenas o texto digitado faz parte do programa.
 
 ### Acompanhamento da execução
 
@@ -63,11 +63,8 @@ Sempre que o programa roda, em qualquer etapa, a IDE destaca a linha em execuç�
 
 | Situação | Ritmo de referência |
 | --- | --- |
-| Conferência automática de uma previsão, Investigar e Modificar | Cerca de 500 ms por instrução, para acompanhar a mudança na tela. |
-| Executar | Avanço manual, com a mudança visual correspondente a cada passo. |
-| Criar | Velocidade normal, mantendo o destaque da execução. |
-
-O intervalo de 500 ms é um valor inicial para testes. Quando a conferência de uma previsão ocorre em uma fase Executar, vale o avanço manual dessa etapa.
+| Conferência de uma previsão, Executar, Investigar e Modificar | Avanço manual com **Passo**. |
+| Criar | O jogador pode usar **Passo** ou **Executar**, que roda o programa continuamente com destaque da linha ativa. |
 
 ## Tela única
 
@@ -76,7 +73,7 @@ A **Travessia noturna** define a organização visual comum. A paisagem ocupa a 
 | Região | Conteúdo |
 | --- | --- |
 | Canto superior esquerdo | Identidade de Pip’s Trail. |
-| Canto superior direito | Navegação com o indicador **Nível 1.1** e acesso à lista completa de mundos, níveis e fases em um painel flutuante. |
+| Canto superior direito | Indicador **Nível 1.1**, botão **Níveis** e seletor de idioma à direita desse botão. |
 | Cenário | Pip, trajetos, balões de fala, campo de resposta, previsões e dicas junto à interação relevante. |
 | Acima do editor | Contexto narrativo e objetivo da fase, em um texto curto que permanece visível durante a atividade. |
 | Corpo da IDE | Código, áreas de edição e acompanhamento da execução. |
@@ -87,7 +84,7 @@ O primeiro acesso abre diretamente a [fase de apresentação](mundos/01-travessi
 
 ### Identificação e uso do espaço
 
-O indicador segue o formato **Nível X.Y**. O ponto separa dois números inteiros. O primeiro identifica o nível e o segundo identifica a fase dentro dele. Assim, **Nível 1.1** corresponde à primeira fase do nível 1, **Nível 1.10** à décima e **Nível 1.11** à décima primeira. As fases dispensam nomes próprios. O cabeçalho não repete a identificação da navegação.
+O indicador segue o formato **Nível X.Y**. O ponto separa dois números inteiros. O primeiro identifica o nível e o segundo identifica a fase dentro dele. Assim, **Nível 1.1** corresponde à primeira fase do nível 1, **Nível 1.10** à décima e **Nível 1.11** à décima primeira. O menu rápido e o painel de **Níveis** mostram os números das fases e as marcas de conclusão. As etapas do PRIMM orientam a atividade internamente. O cabeçalho não repete a identificação da navegação.
 
 A IDE trabalha com um único arquivo, `trilha.py`. O código começa diretamente abaixo do contexto, sem barra de abas, nome de arquivo ou botão de fechar.
 
@@ -97,11 +94,19 @@ A IDE trabalha com um único arquivo, `trilha.py`. O código começa diretamente
 - **No rodapé da IDE**, uma explicação curta acompanha a instrução em foco. No avanço manual, o jogador pode lê-la no próprio ritmo. A região permanece fixa para que a troca de texto não desloque o código.
 - **No cenário**, uma dica breve aparece quando uma interação exige orientação. Por exemplo, “Pressione Enter para responder.” fica junto ao campo de entrada, fora do balão de Pip.
 
+### Dicas da primeira visita na sessão
+
+Ao entrar no jogo, o jogador recebe dicas curtas junto aos elementos da fase aberta. A primeira sequência explica a interface e as ações disponíveis. Cada nova etapa do PRIMM apresenta apenas as interações que ainda não foram explicadas na sessão, mesmo que o jogador pule fases ou retome o jogo em outro ponto.
+
+Quando uma ação aparece só depois de outra, a dica espera pelo controle correspondente. Por exemplo, em Prever, a dica de **Passo** aguarda a escolha de um balão. Em Modificar, o trecho editável ganha destaque quando a edição é liberada.
+
+**Próxima** avança uma dica. **Entendi** encerra a sequência atual e mantém as dicas das próximas etapas. **Pular todas** ou **Esc** dispensa toda a ajuda inicial pelo restante da sessão da aba. O navegador registra as dicas em `sessionStorage`, separadamente do progresso. Recarregar a página preserva esse registro. Uma nova sessão permite rever as dicas.
+
 ### Controles de execução
 
 **Passo**, **Reiniciar** e **Executar** são botões com ícones, sem rótulos de texto permanentes. Ao passar o ponteiro sobre um botão, uma dica flutuante (*tooltip*) mostra o nome da ação no idioma escolhido. Apenas o botão sob o ponteiro exibe essa dica.
 
-A disponibilidade dos controles segue a etapa do PRIMM. Na etapa **Executar**, ficam visíveis somente os ícones de **Passo** e **Reiniciar**.
+O botão **Executar** aparece somente em Criar. Em Executar, Investigar e Modificar, o jogador controla o avanço com **Passo** e pode usar **Reiniciar**.
 
 ## Interações e narrativa
 
@@ -136,4 +141,4 @@ Os [sete eixos de revisão](PRINCIPIOS.md#escopo-inicial-de-revisão) orientam o
 
 - **Ordem conceitual.** O lugar da exploração sistemática de procedimentos ainda está em discussão. O uso de funções aparece desde o início. A terminologia dos eixos de coleções e classes também será revista.
 - **Identidades visuais.** Há nove propostas visuais. A associação entre elas e os eixos conceituais, assim como a ordem completa dos mundos, permanece aberta. A direção de arte pode explorar paletas, luz, sombra e perspectiva das referências, preservando cenários e histórias originais.
-- **Ritmo de execução.** O intervalo das etapas guiadas ainda precisa ser validado em testes de uso.
+- **Ritmo de execução.** O ritmo das etapas guiadas será avaliado em testes de uso.
