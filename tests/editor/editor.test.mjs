@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { editRegion } from '../../src/editor/permissions.js'
+import { make } from '../../src/primm/make.js'
 import { highlight } from '../../src/editor/highlighting.js'
 
 const code = 'print("Olá!")\nnome = input("Como posso te chamar? ")\nprint("Muito prazer, nome")'
@@ -33,4 +34,17 @@ test('Modificar aceita linhas novas e mantém o início fixo', () => {
 test('O realce preserva texto, indentação e linhas vazias', () => {
   const source = code + '\n\nif nome:\n    print("""Olá\nPip""") # comentário\n'
   assert.equal(highlight(source).map(tokens => tokens.map(t => t.text).join('')).join('\n'), source)
+})
+
+test('Criar mantém as sugestões fora do código novo e dos rascunhos', () => {
+  const example = 'cor = input("Cor? ")\nprint(cor)'
+  for (const draft of ['', 'x', '\nprint("Oi")', 'print("Oi")\n']) {
+    const editor = { load({ mode, code, placeholders }) {
+      assert.equal(mode, 'make')
+      assert.equal(code, draft)
+      assert.deepEqual(placeholders, example.split('\n'))
+      assert.equal(editRegion(mode, code).value, draft)
+    } }
+    make(editor, draft, example)
+  }
 })
