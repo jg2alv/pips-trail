@@ -1,3 +1,5 @@
-export function predict(dialogue, text) {
-  dialogue.offer(text.choices);
+export function predict(scene, choices, savedId) {
+  const saved = choices.find(choice => choice.id === savedId);
+  if (!saved) scene.offer(choices);
+  return saved ?? null;
 }

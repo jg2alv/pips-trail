@@ -1,4 +1,3 @@
-export function investigate(state, editor, text) {
-  editor.load({ mode: state.mode, code: state.original });
-  return text.intro[state.indexInLevel];
+export function investigate(editor, code, editableLine) {
+  editor.load({ mode: 'investigate', code, editableLine });
 }
