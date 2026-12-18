@@ -10,15 +10,16 @@
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/source-code-pro.woff2" crossorigin>
   <link rel="stylesheet" href="./styles/base.css">
   <link rel="stylesheet" href="./styles/layout.css">
-  <link rel="stylesheet" href="./styles/controls.css">
+  <link rel="stylesheet" href="./styles/controls.css?v=2">
   <link rel="stylesheet" href="./styles/dialogue.css">
   <link rel="stylesheet" href="./styles/editor.css">
   <link rel="stylesheet" href="./styles/tour.css">
-  <link rel="stylesheet" href="./src/worlds/01-night-crossing/theme.css">
+  <link rel="stylesheet" href="./src/worlds/01-night-crossing/theme.css?v=2">
 </head>
 <body>
   <main id="game">
     <section id="scene" aria-label="Travessia noturna">
+      <canvas id="crossing" aria-hidden="true"></canvas>
       <div id="speech" hidden>
         <p id="message" aria-live="polite" dir="auto"></p>
         <svg aria-hidden="true" viewBox="0 0 50 41"><path d="M18 0Q16 21 2 40Q29 28 48 0"/></svg>
@@ -42,13 +43,13 @@
         </div>
         <button class="glass" id="next"><svg aria-hidden="true"><use href="./assets/icons.svg#right"/></svg></button>
         <button class="glass" id="levels" aria-haspopup="dialog"><svg aria-hidden="true"><use href="./assets/icons.svg#levels"/></svg><span></span></button>
-        <div class="glass language-choice">
-          <img src="./assets/flags/br.svg" width="32" height="24" alt="">
-          <i aria-hidden="true"></i>
-          <select id="language" aria-label="Idioma">
-            <option value="pt-BR" lang="pt-BR" data-flag="./assets/flags/br.svg">Português (Brasil)</option>
-            <option value="en" lang="en" data-flag="./assets/flags/us.svg">English</option>
-          </select>
+        <div class="language-choice" role="group" aria-label="Idioma">
+          <button type="button" data-locale="pt-BR" lang="pt-BR" title="Português (Brasil)" aria-pressed="true">
+            <img src="./assets/flags/br.svg" alt="Português (Brasil)" width="36" height="36">
+          </button>
+          <button type="button" data-locale="en" lang="en" title="English" aria-pressed="false">
+            <img src="./assets/flags/us.svg" alt="English" width="36" height="36">
+          </button>
         </div>
       </nav>
     </header>
@@ -100,6 +101,15 @@
     </div>
   </dialog>
   <noscript>Ative o JavaScript para jogar Pip's Trail.</noscript>
-  <script type="module" src="./src/main.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "./src/ui/navigator.js": "./src/ui/navigator.js?v=2",
+        "./locales/pt-BR.js": "./locales/pt-BR.js?v=2",
+        "./locales/en.js": "./locales/en.js?v=2"
+      }
+    }
+  </script>
+  <script type="module" src="./src/main.js?v=2"></script>
 </body>
 </html>
