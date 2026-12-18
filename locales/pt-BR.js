@@ -20,9 +20,8 @@ export default {
     levels: ['Níveis', 'Veja todos os mundos, níveis e fases. Você pode pular atividades e voltar quando quiser.'],
     language: ['Idioma', 'Escolha uma bandeira para trocar o idioma do jogo. Seu progresso continua salvo.'],
     investigate: ['Experimente outro texto', 'Edite o campo destacado entre as aspas. Use Passo para ver o efeito da alteração.'],
-    predict: ['Qual será a fala de Pip?', 'Escolha a saída que você espera. Use Passo para conferir o resultado e a explicação.'],
-    modify: ['Modificar trecho', 'Quando quiser mudar a instrução inteira, use este botão para liberar a edição.'],
-    region: ['Seu trecho de código', 'A partir da linha marcada, você pode escrever, apagar ou acrescentar linhas. O começo do programa fica protegido.'],
+    predict: ['Qual será a fala de Pip?', 'Escolha uma saída e use Passo para conferir. Ao fim da execução, use Passo de novo para fazer outra previsão.'],
+    region: ['Edite as linhas claras', 'Você já pode escrever, apagar e acrescentar linhas aqui. As linhas escurecidas ficam protegidas.'],
     make: ['Escreva seu programa', 'Agora o editor inteiro é seu. As sugestões somem ao digitar em cada linha. Só o que você escrever será executado.'],
     run: ['Executar', 'Rode o programa de uma vez. Se Pip fizer uma pergunta, ele espera sua resposta para continuar.']
   },

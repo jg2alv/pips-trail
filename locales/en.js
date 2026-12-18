@@ -20,9 +20,8 @@ export default {
     levels: ['Levels', 'Browse all worlds, levels and phases. Skip activities and come back whenever you like.'],
     language: ['Language', 'Choose a flag to switch languages. Your progress stays saved.'],
     investigate: ['Try a different message', 'Edit the highlighted field between the quotes. Use Step to see what changes.'],
-    predict: ['What will Pip say?', 'Choose the output you expect. Use Step to check the result and see the explanation.'],
-    modify: ['Edit section', 'When you want to change the entire instruction, use this button to unlock the section.'],
-    region: ['Your section of code', 'Starting at the marked line, you can write, delete or add lines. The beginning of the program stays protected.'],
+    predict: ['What will Pip say?', 'Choose an output and use Step to check it. Once the program ends, press Step again to make another prediction.'],
+    region: ['Edit the brighter lines', 'You can write, delete or add lines here. The dimmed lines are read-only.'],
     make: ['Write your own program', 'You can now edit the entire program. The hints disappear as you type on each line. Only the code you write will run.'],
     run: ['Run', 'Run the whole program. If Pip asks a question, the program waits for your answer before continuing.']
   },

@@ -44,7 +44,7 @@ O ciclo PRIMM acontece **dentro do nível**, em torno do conceito trabalhado. Um
 | **Modificar** (*Modify*) | Completar, reescrever ou corrigir um trecho. | Editor de texto com regiões editáveis delimitadas. | **Passo** e **Reiniciar**. |
 | **Criar** (*Make*) | Escrever livremente uma solução. | Editor inicialmente vazio, com sugestões nas linhas do exemplo. | **Executar**, **Passo** e **Reiniciar**. |
 
-Após uma previsão, o jogador pode testar a hipótese imediatamente com o mesmo programa e cenário, mesmo quando erra. A escolha permanece visível em um cartão separado da fala de Pip. Ao fim da execução, o jogo compara a previsão com a saída real e indica se houve acerto. Quando há divergência, a explicação mostra por que a alternativa escolhida difere da saída. **Reiniciar** permite prever de novo.
+Após uma previsão, o jogador pode testar a hipótese imediatamente com o mesmo programa e cenário, mesmo quando erra. A escolha permanece visível em um cartão separado da fala de Pip. Ao fim da execução, o jogo compara a previsão com a saída real e indica se houve acerto. Quando há divergência, a explicação mostra por que a alternativa escolhida difere da saída. Ao fim do programa, **Passo** volta à escolha da previsão antes de executar a primeira linha de novo. **Reiniciar** permite refazer a previsão a qualquer momento.
 
 ### Dos blocos ao editor de texto
 
@@ -52,7 +52,7 @@ O programa permanece em **Python**, com sua sintaxe e indentação. Os blocos in
 
 - Em **Prever**, um laço e seu corpo podem formar um único bloco. Em **Executar**, as instruções internas ganham delimitação própria para acompanhar o fluxo.
 - Em **Investigar**, uma primeira atividade pode liberar apenas um valor. Outras podem oferecer campos de texto e números, alternância entre valores booleanos, menus de operadores e funções, escolha de variáveis disponíveis ou criação de um nome quando couber. Também é possível alterar limites de laços e adicionar, substituir ou remover argumentos. O jogador não pode inserir nem excluir linhas inteiras.
-- Em **Modificar**, os contornos dos blocos dão lugar ao editor convencional. O jogador pode adicionar, remover e reorganizar linhas dentro da região liberada. **Completar** preenche um trecho ausente. **Reescrever** adapta uma solução funcional a outro objetivo. **Corrigir** exige localizar e resolver um erro lógico.
+- Em **Modificar**, os contornos dos blocos dão lugar ao editor convencional. Desde a entrada na fase, o jogador pode adicionar, remover e reorganizar linhas na região editável. O texto dessas linhas mantém as cores normais e as linhas protegidas aparecem escurecidas. Durante a execução, a linha ativa mantém o destaque habitual. **Completar** preenche um trecho ausente. **Reescrever** adapta uma solução funcional a outro objetivo. **Corrigir** exige localizar e resolver um erro lógico.
 - Em **Criar**, todo o programa fica editável. Cada linha vazia do exemplo mostra uma sugestão discreta. Ela desaparece ao digitar nessa linha e reaparece quando a linha volta a ficar vazia. Apenas o texto digitado faz parte do programa.
 
 ### Acompanhamento da execução
@@ -98,7 +98,7 @@ A IDE trabalha com um único arquivo, `trilha.py`. O código começa diretamente
 
 Ao entrar no jogo, o jogador recebe dicas curtas junto aos elementos da fase aberta. A primeira sequência explica a interface e as ações disponíveis. Cada nova etapa do PRIMM apresenta apenas as interações que ainda não foram explicadas na sessão, mesmo que o jogador pule fases ou retome o jogo em outro ponto.
 
-Quando uma ação aparece só depois de outra, a dica espera pelo controle correspondente. Por exemplo, em Prever, a dica de **Passo** aguarda a escolha de uma alternativa. Em Modificar, o trecho editável ganha destaque quando a edição é liberada.
+Quando uma ação aparece só depois de outra, a dica espera pelo controle correspondente. Por exemplo, em Prever, a dica de **Passo** aguarda a escolha de uma alternativa. Em Modificar, a dica aponta diretamente para o trecho editável ao entrar na fase.
 
 **Próxima** avança uma dica. **Entendi** encerra a sequência atual e mantém as dicas das próximas etapas. **Pular todas** ou **Esc** dispensa toda a ajuda inicial pelo restante da sessão da aba. O navegador registra as dicas em `sessionStorage`, separadamente do progresso. Recarregar a página preserva esse registro. Uma nova sessão permite rever as dicas.
 
