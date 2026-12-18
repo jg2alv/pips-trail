@@ -17,7 +17,7 @@ export default {
     reset: ['Reiniciar', 'Volte ao início do programa. Suas alterações no código são mantidas.'],
     navigation: ['Trocar de fase', 'Use as setas para voltar ou avançar. Clique no número entre elas para escolher uma fase.'],
     levels: ['Níveis', 'Veja todos os mundos, níveis e fases. Você pode pular atividades e voltar quando quiser.'],
-    language: ['Idioma', 'Use este menu para trocar o idioma do jogo. Seu progresso continua salvo.'],
+    language: ['Idioma', 'Escolha uma bandeira para trocar o idioma do jogo. Seu progresso continua salvo.'],
     investigate: ['Experimente outro texto', 'Edite o campo destacado entre as aspas. Use Passo para conferir o que mudou na fala de Pip.'],
     predict: ['Qual será a fala de Pip?', 'Escolha um dos balões. Depois você poderá testar sua previsão, mesmo se errar.'],
     modify: ['Modificar trecho', 'Quando quiser mudar a instrução inteira, use este botão para liberar a edição.'],

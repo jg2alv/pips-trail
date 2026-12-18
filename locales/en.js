@@ -17,7 +17,7 @@ export default {
     reset: ['Restart', 'Go back to the start of the program. Your edits stay in the editor.'],
     navigation: ['Change phases', 'Use the arrows to go back or forward. Select the number between them to jump to another phase.'],
     levels: ['Levels', 'Browse all worlds, levels and phases. Skip activities and come back whenever you like.'],
-    language: ['Language', 'Use this menu to switch languages. Your progress stays saved.'],
+    language: ['Language', 'Choose a flag to switch languages. Your progress stays saved.'],
     investigate: ['Try a different message', 'Edit the highlighted field between the quotes. Use Step to see how Pip’s words change.'],
     predict: ['What will Pip say?', 'Choose a speech bubble. You can test your prediction even if you get it wrong.'],
     modify: ['Edit section', 'When you want to change the entire instruction, use this button to unlock the section.'],
