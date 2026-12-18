@@ -1,5 +1,5 @@
 export default {
-  id: 'creation', stages: ['make'], example: 'favoriteColor',
+  id: 'creation', stages: ['make'], example: 'signal',
   evaluate({ answers, afterInput }) {
     if (answers.length && !answers.some(a => a.trim())) return { ok: false, hint: 'blankAnswer' };
     const ok = answers.some(a => a.trim() && afterInput.includes(a));

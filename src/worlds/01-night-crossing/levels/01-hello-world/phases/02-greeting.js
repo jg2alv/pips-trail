@@ -1,7 +1,8 @@
 export default {
-  id: 'greeting', stages: ['investigate'], source: 'code',
-  evaluate({ original, code }) {
-    const ok = code !== original;
+  id: 'greeting', stages: ['investigate'], source: 'echo', hints: 'echoLines', editableLine: 2,
+  evaluate({ output }) {
+    const [question, reply] = output.split('\n');
+    const ok = Boolean(reply?.trim()) && question.trim() !== reply.trim();
     return { ok, hint: ok ? 'changed' : 'unchanged' };
   }
 };
