@@ -5,7 +5,7 @@ const targets = {
   hint: '#hint', step: '#step', run: '#run', reset: '#reset',
   navigation: '#previous, #current, #next', levels: '#levels', language: '.language-choice',
   predict: '#choices', investigate: '#editor .py-message',
-  modify: '#modify', region: '#editor .py-editable'
+  region: '#editor .py-editable'
 };
 
 const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
