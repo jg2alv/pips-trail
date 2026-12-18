@@ -5,7 +5,7 @@ export default {
   level: 'Hello, world!',
   code: [hello, ask, 'print("Nice to meet you,", name)'].join('\n'),
   broken: [hello, ask, 'print("Nice to meet you, name")'].join('\n'),
-  starter: 'color = input("Favorite color? ")\nprint("Your favorite color is", color)',
+  favoriteColor: 'color = input("Favorite color? ")\nprint("Your favorite color is", color)',
   sample: 'Lucas',
   choices: ['Nice to meet you, Lucas', 'Nice to meet you, name', 'Nice to meet you,'],
   welcome: name => `Welcome back, ${name}!`,
@@ -19,7 +19,7 @@ export default {
   ],
   intro: [
     'Use Step to run the first line.\n`print()` shows the message in quotes.',
-    'Edit the highlighted text inside the quotes.\nThen use Run or Step.',
+    'Edit the highlighted text inside the quotes.\nThen use Step to try the conversation.',
     'What happens when `name` is in quotes?\nChoose a bubble to try your prediction.',
     'Try changing the text inside the quotes.\nUse Edit section to change the line.',
     'Use `input()` to ask and `print()` to show the answer.'

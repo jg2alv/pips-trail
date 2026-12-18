@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./styles/controls.css">
   <link rel="stylesheet" href="./styles/dialogue.css">
   <link rel="stylesheet" href="./styles/editor.css">
+  <link rel="stylesheet" href="./styles/tour.css">
   <link rel="stylesheet" href="./src/worlds/01-night-crossing/theme.css">
 </head>
 <body>
@@ -41,6 +42,14 @@
         </div>
         <button class="glass" id="next"><svg aria-hidden="true"><use href="./assets/icons.svg#right"/></svg></button>
         <button class="glass" id="levels" aria-haspopup="dialog"><svg aria-hidden="true"><use href="./assets/icons.svg#levels"/></svg><span></span></button>
+        <div class="glass language-choice">
+          <img src="./assets/flags/br.svg" width="32" height="24" alt="">
+          <i aria-hidden="true"></i>
+          <select id="language" aria-label="Idioma">
+            <option value="pt-BR" lang="pt-BR" data-flag="./assets/flags/br.svg">Português (Brasil)</option>
+            <option value="en" lang="en" data-flag="./assets/flags/us.svg">English</option>
+          </select>
+        </div>
       </nav>
     </header>
     <section class="ide" aria-label="Python">
@@ -48,7 +57,7 @@
       <div id="editor"></div>
       <div id="hint" role="status"></div>
       <footer>
-        <button id="starter" class="small-action" hidden></button>
+        <button id="modify" class="small-action" hidden></button>
         <div id="completion" hidden>
           <svg aria-hidden="true"><use href="./assets/icons.svg#check"/></svg>
           <span></span>
@@ -68,12 +77,26 @@
       <button id="close"><svg aria-hidden="true"><use href="./assets/icons.svg#close"/></svg></button>
     </div>
     <div id="world-list"></div>
-    <div class="language-choice">
-      <label for="language"></label>
-      <select id="language">
-        <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
-        <option value="en" lang="en">English</option>
-      </select>
+  </dialog>
+  <dialog id="tour" aria-labelledby="tour-title" aria-describedby="tour-copy">
+    <div id="tour-spot" aria-hidden="true"></div>
+    <div id="tour-card">
+      <div aria-live="polite" aria-atomic="true">
+        <div class="tour-count">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 16c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8zm0 3h6m-5 3h4M9 8a3 3 0 0 1 3-3"/>
+          </svg>
+          <span id="tour-count"></span>
+        </div>
+        <h2 id="tour-title"></h2>
+        <p id="tour-copy"></p>
+      </div>
+      <div class="tour-actions">
+        <button id="tour-skip" type="button"></button>
+        <button id="tour-next" type="button" autofocus>
+          <span></span><svg aria-hidden="true"><use href="./assets/icons.svg#right"/></svg>
+        </button>
+      </div>
     </div>
   </dialog>
   <noscript>Ative o JavaScript para jogar Pip's Trail.</noscript>

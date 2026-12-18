@@ -8,7 +8,7 @@ export default {
   level: 'Olá, mundo!',
   code: [hello, ask, greet].join('\n'),
   broken: [hello, ask, literal].join('\n'),
-  starter: 'cor = input("Sua cor favorita? ")\nprint("Sua cor favorita é", cor)',
+  favoriteColor: 'cor = input("Sua cor favorita? ")\nprint("Sua cor favorita é", cor)',
   sample: 'Lucas',
   choices: ['Muito prazer, Lucas', 'Muito prazer, nome', 'Muito prazer,'],
   welcome: name => `Que bom que voltou, ${name}!`,
@@ -28,7 +28,7 @@ export default {
   ],
   intro: [
     'Use Passo para executar a primeira linha.\n`print()` mostra a mensagem entre aspas.',
-    'Edite o texto destacado entre as aspas.\nDepois use Executar ou Passo.',
+    'Edite o texto destacado entre as aspas.\nDepois use Passo para testar a conversa.',
     'O que muda quando `nome` fica entre aspas?\nEscolha uma fala para testar sua previsão.',
     'Experimente trocar o texto entre as aspas.\nUse Modificar trecho para editar a linha.',
     'Use `input()` para perguntar e `print()` para mostrar o que você ouviu.'

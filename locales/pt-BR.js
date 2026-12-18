@@ -4,8 +4,27 @@ export default {
   language: 'Idioma', name: 'Jogador', answer: 'Sua resposta', submit: 'Responder',
   enter: 'Pressione Enter para responder.', predict: 'Escolha o balão de Pip.',
   run: 'Executar', step: 'Passo', reset: 'Reiniciar', continue: 'Próxima fase',
-  starter: 'Usar código inicial', navigation: 'Navegação', again: 'Executar de novo',
+  navigation: 'Navegação',
+  tips: {
+    count: (n, total) => total === 1 ? 'Dica' : `Dica ${n} de ${total}`,
+    skip: 'Pular todas', skipTitle: 'Pular todas as dicas desta sessão',
+    next: 'Próxima', done: 'Entendi',
+    objective: ['O desafio de Pip', 'Leia aqui o que Pip quer fazer. Veja no cenário o resultado de cada ação.'],
+    editor: ['Editor de código', 'Aqui fica o programa em Python. A seta amarela indica a linha em execução.'],
+    read: ['Editor de código', 'O programa em Python já está pronto. Siga a seta amarela para ver qual linha está em execução.'],
+    hint: ['Uma pista por vez', 'O texto abaixo do código explica o que acontece na linha em destaque.'],
+    step: ['Passo', 'Avance uma instrução por vez. Quando Pip fizer uma pergunta, digite a resposta e pressione Enter.'],
+    reset: ['Reiniciar', 'Volte ao início do programa. Suas alterações no código são mantidas.'],
+    navigation: ['Trocar de fase', 'Use as setas para voltar ou avançar. Clique no número entre elas para escolher uma fase.'],
+    levels: ['Níveis', 'Veja todos os mundos, níveis e fases. Você pode pular atividades e voltar quando quiser.'],
+    language: ['Idioma', 'Use este menu para trocar o idioma do jogo. Seu progresso continua salvo.'],
+    investigate: ['Experimente outro texto', 'Edite o campo destacado entre as aspas. Use Passo para conferir o que mudou na fala de Pip.'],
+    predict: ['Qual será a fala de Pip?', 'Escolha um dos balões. Depois você poderá testar sua previsão, mesmo se errar.'],
+    modify: ['Modificar trecho', 'Quando quiser mudar a instrução inteira, use este botão para liberar a edição.'],
+    region: ['Seu trecho de código', 'A partir da linha marcada, você pode escrever, apagar ou acrescentar linhas. O começo do programa fica protegido.'],
+    make: ['Escreva seu programa', 'Agora o editor inteiro é seu. As sugestões somem ao digitar em cada linha. Só o que você escrever será executado.'],
+    run: ['Executar', 'Rode o programa de uma vez. Se Pip fizer uma pergunta, ele espera sua resposta para continuar.']
+  },
   error: line => line ? `Confira a linha ${line}.` : 'Confira o programa.',
-  empty: 'Escreva um programa ou use o código inicial.',
-  stages: {predict: 'Prever', run: 'Executar', investigate: 'Investigar', modify: 'Modificar', make: 'Criar'}
+  empty: 'Digite seu código. As sugestões nas linhas vazias servem de exemplo.'
 }

@@ -4,8 +4,27 @@ export default {
   language: 'Language', name: 'Player', answer: 'Your answer', submit: 'Reply',
   enter: 'Press Enter to reply.', predict: 'Choose Pip’s speech bubble.',
   run: 'Run', step: 'Step', reset: 'Restart', continue: 'Next phase',
-  starter: 'Use starter code', navigation: 'Navigation', again: 'Run again',
+  navigation: 'Navigation',
+  tips: {
+    count: (n, total) => total === 1 ? 'Tip' : `Tip ${n} of ${total}`,
+    skip: 'Skip all', skipTitle: 'Skip all tips for this session',
+    next: 'Next', done: 'Got it',
+    objective: ['Pip’s challenge', 'Read what Pip wants to do here. Watch the scene to see the result of each action.'],
+    editor: ['Code editor', 'This is your Python program. The yellow arrow marks the line currently running.'],
+    read: ['Code editor', 'The Python program is ready to go. Follow the yellow arrow to see which line is running.'],
+    hint: ['One hint at a time', 'The text below the code explains what happens on the highlighted line.'],
+    step: ['Step', 'Run one instruction at a time. When Pip asks a question, type your answer and press Enter.'],
+    reset: ['Restart', 'Go back to the start of the program. Your edits stay in the editor.'],
+    navigation: ['Change phases', 'Use the arrows to go back or forward. Select the number between them to jump to another phase.'],
+    levels: ['Levels', 'Browse all worlds, levels and phases. Skip activities and come back whenever you like.'],
+    language: ['Language', 'Use this menu to switch languages. Your progress stays saved.'],
+    investigate: ['Try a different message', 'Edit the highlighted field between the quotes. Use Step to see how Pip’s words change.'],
+    predict: ['What will Pip say?', 'Choose a speech bubble. You can test your prediction even if you get it wrong.'],
+    modify: ['Edit section', 'When you want to change the entire instruction, use this button to unlock the section.'],
+    region: ['Your section of code', 'Starting at the marked line, you can write, delete or add lines. The beginning of the program stays protected.'],
+    make: ['Write your own program', 'You can now edit the entire program. The hints disappear as you type on each line. Only the code you write will run.'],
+    run: ['Run', 'Run the whole program. If Pip asks a question, the program waits for your answer before continuing.']
+  },
   error: line => line ? `Check line ${line}.` : 'Check the program.',
-  empty: 'Write a program or use the starter code.',
-  stages: {predict: 'Predict', run: 'Run', investigate: 'Investigate', modify: 'Modify', make: 'Make'}
+  empty: 'Type your code. The hints on empty lines are examples.'
 }
