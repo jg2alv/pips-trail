@@ -1,10 +1,13 @@
 // Each exercise owns its fixed source. Only the selected fragment reaches the input.
-export function editRegion(mode, source) {
-  if (mode === 'investigate' || mode === 'inspect') {
-    const line = mode === 'inspect' ? 2 : 0
+export function editRegion(mode, source, editableLine = 1) {
+  if (mode === 'investigate') {
+    const line = editableLine - 1
     const lines = source.split('\n')
-    const match = /^(print\()("(?:\\.|[^"\\])*")(\))$/u.exec(lines[line])
-    if (!match) throw new Error('Expected print("…")')
+    // Apenas o literal de uma atribuição ou de um print pode mudar.
+    const match = /^(print\(|[a-zA-Z_]\w*\s*=\s*)("(?:\\.|[^"\\])*")(\)?)$/u.exec(lines[line])
+    if (!match || match[1].startsWith('print(') !== Boolean(match[3])) {
+      throw new Error('Expected a quoted value in an assignment or print()')
+    }
     return {
       type: 'message', line,
       value: JSON.parse(match[2]),
@@ -16,7 +19,7 @@ export function editRegion(mode, source) {
   }
 
   if (mode === 'modify' || mode === 'make') {
-    const first = mode === 'modify' ? 2 : 0
+    const first = mode === 'modify' ? editableLine - 1 : 0
     const lines = source.split('\n')
     const prefix = lines.slice(0, first)
     return {

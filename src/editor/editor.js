@@ -38,13 +38,14 @@ export class Editor {
     root.dir = 'ltr'
   }
 
-  load({ mode, code, placeholders = [] }) {
+  load({ mode, code, editableLine, placeholders = [] }) {
     this.placeholders = placeholders
     this.original = code
     this.mode = mode
-    this.region = editRegion(mode, code)
+    this.region = editRegion(mode, code, editableLine)
     this.field = null
-    this.root.classList.toggle('py-blocks', ['run', 'investigate', 'inspect', 'predict'].includes(mode))
+    this.root.classList.toggle('py-blocks', ['run', 'investigate', 'predict'].includes(mode))
+    this.root.classList.toggle('py-modify', mode === 'modify')
     this.root.classList.remove('py-locked')
     this.root.tabIndex = this.region ? -1 : 0
     this.root.setAttribute('role', 'group')
@@ -76,12 +77,13 @@ export class Editor {
     field.setAttribute('autocorrect', 'off')
     field.spellcheck = false
     if (message) {
-      if (this.mode === 'inspect') label(field, 'Texto da última fala', 'Last message')
-      else label(field, 'Nome da trilha', 'Trail name')
+      const line = this.region.line + 1
+      label(field, 'Texto da linha ' + line, 'Text on line ' + line)
       this.sizeMessage()
     } else {
-      label(field, this.region.first ? 'Código editável a partir da linha 3' : 'Escreva em Python',
-        this.region.first ? 'Editable code from line 3' : 'Write Python code')
+      const start = this.region.first + 1
+      label(field, this.region.first ? 'Código editável a partir da linha ' + start : 'Escreva em Python',
+        this.region.first ? 'Editable code from line ' + start : 'Write Python code')
       field.wrap = 'off'
       if (this.placeholders.length) {
         field.setAttribute('aria-placeholder', this.placeholders.join('\n'))
@@ -133,8 +135,13 @@ export class Editor {
     const lines = highlight(this.code)
     while (lines.length < this.placeholders.length) lines.push([])
     lines.forEach((tokens, index) => {
-      numbers.append(element('div', 'py-no', String(index + 1)))
+      const number = element('div', 'py-no', String(index + 1))
+      numbers.append(number)
       const row = element('div', 'py-line')
+      if (this.mode === 'modify' && index < this.region.first) {
+        number.classList.add('py-fixed')
+        row.classList.add('py-fixed')
+      }
       const text = element('span', 'py-text')
       if (this.region?.type === 'code' && index >= this.region.first) {
         row.classList.add('py-editable')
