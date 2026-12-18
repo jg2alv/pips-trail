@@ -38,7 +38,8 @@ export class Editor {
     root.dir = 'ltr'
   }
 
-  load({ mode, code }) {
+  load({ mode, code, placeholders = [] }) {
+    this.placeholders = placeholders
     this.original = code
     this.mode = mode
     this.region = editRegion(mode, code)
@@ -82,6 +83,10 @@ export class Editor {
       label(field, this.region.first ? 'Código editável a partir da linha 3' : 'Escreva em Python',
         this.region.first ? 'Editable code from line 3' : 'Write Python code')
       field.wrap = 'off'
+      if (this.placeholders.length) {
+        field.setAttribute('aria-placeholder', this.placeholders.join('\n'))
+        field.addEventListener('click', event => this.selectPlaceholder(event))
+      }
       field.style.setProperty('--py-first', this.region.first)
       field.addEventListener('keydown', indent)
       field.addEventListener('keyup', () => this.revealCaret())
@@ -98,6 +103,19 @@ export class Editor {
     })
   }
 
+  // Um clique na segunda sugestão pode ocorrer antes de existir uma segunda linha.
+  // Abra apenas as linhas em branco necessárias para posicionar o cursor.
+  selectPlaceholder(event) {
+    const field = this.field
+    if (field.readOnly || field.selectionStart !== field.selectionEnd) return
+    const line = Math.floor((event.clientY - field.getBoundingClientRect().top) /
+      parseFloat(getComputedStyle(field).lineHeight))
+    const last = field.value.split('\n').length - 1
+    if (line <= last || !this.placeholders[line]) return
+    field.setRangeText('\n'.repeat(line - last), field.value.length, field.value.length, 'end')
+    field.dispatchEvent(new Event('input', { bubbles: true }))
+  }
+
   sizeMessage() {
     this.field.style.width = Math.max(4, Array.from(this.field.value).length + 1) + 'ch'
   }
@@ -112,7 +130,9 @@ export class Editor {
     const numbers = document.createDocumentFragment()
     const rows = document.createDocumentFragment()
     this.active = this.problem = null
-    highlight(this.code).forEach((tokens, index) => {
+    const lines = highlight(this.code)
+    while (lines.length < this.placeholders.length) lines.push([])
+    lines.forEach((tokens, index) => {
       numbers.append(element('div', 'py-no', String(index + 1)))
       const row = element('div', 'py-line')
       const text = element('span', 'py-text')
@@ -132,6 +152,9 @@ export class Editor {
         }
       }
       row.append(text)
+      if (!tokens.length && this.placeholders[index]) {
+        row.append(element('span', 'py-placeholder', this.placeholders[index]))
+      }
       rows.append(row)
     })
     this.gutter.replaceChildren(numbers)
