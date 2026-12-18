@@ -77,7 +77,7 @@ export class Editor {
     field.spellcheck = false
     if (message) {
       if (this.mode === 'inspect') label(field, 'Texto da última fala', 'Last message')
-      else label(field, 'Texto da saudação', 'Greeting text')
+      else label(field, 'Nome da trilha', 'Trail name')
       this.sizeMessage()
     } else {
       label(field, this.region.first ? 'Código editável a partir da linha 3' : 'Escreva em Python',

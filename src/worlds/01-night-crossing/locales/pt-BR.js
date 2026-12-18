@@ -7,45 +7,49 @@ export default {
   world: 'Travessia noturna',
   level: 'Olá, mundo!',
   code: [hello, ask, greet].join('\n'),
+  trail: 'trilha = "Caminho da Lua"\nprint(trilha)',
+  clue: 'pista = "luz"\nprint("Siga a", pista)',
   broken: [hello, ask, literal].join('\n'),
   favoriteColor: 'cor = input("Sua cor favorita? ")\nprint("Sua cor favorita é", cor)',
-  sample: 'Lucas',
-  choices: ['Muito prazer, Lucas', 'Muito prazer, nome', 'Muito prazer,'],
-  welcome: name => `Que bom que voltou, ${name}!`,
-  messages: [
-    'Vamos juntos?',
-    name => `Como você diz oi, ${name}?`,
-    '',
-    'Por que eu disse “nome”?',
-    name => `Quero conhecer você melhor, ${name}!`
+  choices: [
+    { id: 'literal', label: 'Siga a pista', reason: 'Sem aspas, `pista` representa o valor “luz”. Para mostrar a palavra, use `"pista"`.' },
+    { id: 'value', label: 'Siga a luz' },
+    { id: 'comma', label: 'Siga a, luz', reason: 'A vírgula separa as partes no código. O `print()` coloca um espaço entre elas.' }
   ],
   objectives: [
     'Pip quer companhia para atravessar o riacho. Diga seu nome e veja como ela te cumprimenta.',
-    'Como você costuma dizer oi? Mude a primeira fala de Pip e teste a conversa.',
-    'Imagine que a resposta seja Lucas. Escolha o balão com a última fala de Pip.',
-    'Pip disse “nome” em vez da resposta. Corrija a última fala para que ela use o nome digitado.',
+    'Dê um novo nome à trilha. Mude o texto entre aspas e veja o que Pip anuncia.',
+    'Pip encontrou uma pista perto do riacho. O que ela vai dizer ao executar o código?',
+    'Pip deve cumprimentar você pelo nome. Corrija a última linha para usar a resposta.',
     'Pip quer conhecer você melhor. Escreva uma pergunta e mostre a resposta na tela.'
   ],
   intro: [
     'Use Passo para executar a primeira linha.\n`print()` mostra a mensagem entre aspas.',
-    'Edite o texto destacado entre as aspas.\nDepois use Passo para testar a conversa.',
-    'O que muda quando `nome` fica entre aspas?\nEscolha uma fala para testar sua previsão.',
+    'O sinal `=` liga `trilha` ao texto escolhido.\nUse Passo para testar o novo nome.',
+    'Escolha uma previsão no cenário. Observe as aspas e a vírgula na segunda linha.',
     'Experimente trocar o texto entre as aspas.\nUse Modificar trecho para editar a linha.',
     'Use `input()` para perguntar e `print()` para mostrar o que você ouviu.'
   ],
   lines: [
-    '`print()` mostra a mensagem entre aspas.\nDê mais um passo para ouvir a pergunta.',
+    '`print()` mostra a mensagem entre aspas.\nDê mais um passo para ver a pergunta.',
     '`input()` faz uma pergunta e espera sua resposta.\nAqui, `nome` guarda o que você digitar.',
     'A vírgula separa a saudação e a resposta.\nAqui, `nome` representa o que você digitou.'
   ],
+  trailLines: [
+    'Agora `trilha` guarda o nome entre aspas.\nO próximo passo vai mostrar esse nome.',
+    '`print(trilha)` mostra o nome que você escolheu.'
+  ],
+  clueLines: [
+    'A primeira linha associa `pista` ao texto “luz”.\nUse Passo para conferir sua previsão.',
+    '`print()` mostra o resultado no cenário.'
+  ],
   ready: 'A resposta já está em `nome`. Use Passo para descobrir o que Pip vai dizer.',
-  predictReady: 'Previsão feita! Use Passo para conferir a fala de Pip, uma linha por vez.',
-  sampleReady: 'Nesta experiência, a resposta é Lucas.\nConfirme para continuar.',
+  predictReady: 'Use Passo para conferir sua previsão.\nPara escolher de novo, use Reiniciar.',
   literal: 'As aspas incluem a palavra `nome`. Pip lê tudo o que está dentro delas como texto.',
-  predicted: 'Você previu a fala de Pip! Entre as aspas, `nome` faz parte da mensagem.',
-  compare: choice => `Você escolheu “${choice}”.\nEntre aspas, \`nome\` é apenas texto.`,
-  unchanged: 'Tente trocar a primeira mensagem.\nA pergunta e a resposta continuam iguais.',
-  changed: 'Você mudou a saudação! O restante da conversa continua funcionando.',
+  predicted: 'Acertou! `pista` vale “luz” e `print()` separa as duas partes com um espaço.',
+  compare: choice => choice.reason,
+  unchanged: 'Escolha um nome diferente de “Caminho da Lua” e teste com Passo.',
+  changed: 'Você mudou o nome da trilha! `print(trilha)` mostrou o novo valor de `trilha`.',
   edit: 'Modificar trecho',
   inspect: 'A palavra entre aspas saiu como foi escrita.\nUse Modificar trecho para fazer a correção.',
   modify: 'Edite a partir da linha 3. Separe a mensagem e `nome` com uma vírgula.',

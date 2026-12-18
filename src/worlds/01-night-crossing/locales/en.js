@@ -4,39 +4,49 @@ export default {
   world: 'Night Crossing',
   level: 'Hello, world!',
   code: [hello, ask, 'print("Nice to meet you,", name)'].join('\n'),
+  trail: 'trail = "Moon Path"\nprint(trail)',
+  clue: 'clue = "light"\nprint("Follow the", clue)',
   broken: [hello, ask, 'print("Nice to meet you, name")'].join('\n'),
   favoriteColor: 'color = input("Favorite color? ")\nprint("Your favorite color is", color)',
-  sample: 'Lucas',
-  choices: ['Nice to meet you, Lucas', 'Nice to meet you, name', 'Nice to meet you,'],
-  welcome: name => `Welcome back, ${name}!`,
-  messages: ['Shall we go together?', name => `How do you say hello, ${name}?`, '', 'Why did I say “name”?', name => `Tell me more about yourself, ${name}!`],
+  choices: [
+    { id: 'literal', label: 'Follow the clue', reason: 'Without quotes, `clue` gives “light”. Use `"clue"` to show the word itself.' },
+    { id: 'value', label: 'Follow the light' },
+    { id: 'comma', label: 'Follow the, light', reason: 'The comma separates the parts in the code. `print()` puts a space between them.' }
+  ],
   objectives: [
     'Pip wants company to cross the stream. Tell her your name and see how she greets you.',
-    'How do you say hello? Change Pip’s first message and try the conversation.',
-    'Imagine the reply is Lucas. Choose the bubble with Pip’s final words.',
-    'Pip said “name” instead of the reply. Fix the final message so she uses the name you type.',
+    'Give the trail a new name. Change the text in quotes and see what Pip announces.',
+    'Pip found a clue by the stream. What will she say when the code runs?',
+    'Pip wants to greet you by name. Fix the last line to use your answer.',
     'Pip would like to know you better. Write a question and display the answer.'
   ],
   intro: [
     'Use Step to run the first line.\n`print()` shows the message in quotes.',
-    'Edit the highlighted text inside the quotes.\nThen use Step to try the conversation.',
-    'What happens when `name` is in quotes?\nChoose a bubble to try your prediction.',
+    'The `=` sign links `trail` to the text in quotes.\nUse Step to try a new name.',
+    'Choose the output you expect. Look at the quotes and the comma on line 2.',
     'Try changing the text inside the quotes.\nUse Edit section to change the line.',
     'Use `input()` to ask and `print()` to show the answer.'
   ],
   lines: [
-    '`print()` shows the text in quotes.\nTake another step to hear the question.',
+    '`print()` shows the text in quotes.\nTake another step to see the question.',
     '`input()` asks a question and waits for your reply. Here, `name` keeps what you type.',
     'The comma separates the greeting from the answer. Here, `name` refers to what you typed.'
   ],
+  trailLines: [
+    '`trail` now holds the name in quotes.\nTake another step to display it.',
+    '`print(trail)` shows the name you chose.'
+  ],
+  clueLines: [
+    'The first line sets `clue` to “light”.\nUse Step to check your prediction.',
+    '`print()` shows the result in the scene.'
+  ],
   ready: 'Your reply is now in `name`. Use Step to see what Pip says.',
-  predictReady: 'You made a prediction! Use Step to check it one line at a time.',
-  sampleReady: 'For this exercise the answer is Lucas.\nConfirm to continue.',
+  predictReady: 'Use Step to check your prediction.\nUse Restart to choose again.',
   literal: 'The quotes include the word `name`. Pip reads everything in quotes as text.',
-  predicted: 'You predicted it! In quotes, `name` is part of the message.',
-  compare: choice => `You chose “${choice}”.\nIn quotes, \`name\` is just text.`,
-  unchanged: 'Try changing the first message. The question and the reply stay the same.',
-  changed: 'You changed the greeting! The rest of the conversation still works.',
+  predicted: 'You got it! `clue` gives “light” and `print()` adds a space between the two parts.',
+  compare: choice => choice.reason,
+  unchanged: 'Choose a name other than “Moon Path” and try it with Step.',
+  changed: 'You renamed the trail! `print(trail)` showed the new value of `trail`.',
   edit: 'Edit section',
   inspect: 'Pip said the words exactly as written.\nUse Edit section to fix the line.',
   modify: 'Edit from line 3. Try a comma between the message and `name`.',
