@@ -23,7 +23,6 @@ test('a primeira visita apresenta os controles comuns e depois apenas as novidad
   assert.deepEqual(complete(session, 'investigate'), ['investigate']);
   assert.deepEqual(complete(session, 'predict'), ['predict']);
   assert.deepEqual(complete(session, 'run'), []);
-  assert.deepEqual(complete(session, 'inspect'), ['modify']);
   assert.deepEqual(complete(session, 'modify'), ['region']);
   assert.deepEqual(complete(session, 'make'), ['make', 'run']);
 });
@@ -36,13 +35,13 @@ test('uma visita que começa em Prever espera o jogador escolher antes de aprese
   assert.deepEqual(complete(session, 'predict'), []);
 });
 
-test('saltar para uma fase combinada não repete orientações de Investigar', () => {
+test('Modificar apresenta a região editável desde a primeira visita', () => {
   const session = tipSession(tab());
-  const intro = complete(session, 'inspect');
-  assert.ok(intro.includes('investigate') && intro.includes('modify'));
-  assert.ok(!intro.includes('region'));
-  assert.deepEqual(complete(session, 'investigate'), []);
-  assert.deepEqual(complete(session, 'modify'), ['region']);
+  const intro = complete(session, 'modify');
+  assert.ok(intro.includes('region'));
+  assert.ok(!intro.includes('investigate'));
+  assert.deepEqual(complete(session, 'modify'), []);
+  assert.deepEqual(complete(session, 'investigate'), ['investigate']);
 });
 
 test('uma sessão sobrevive à recarga e pular dispensa também os elementos futuros', () => {
@@ -54,8 +53,8 @@ test('uma sessão sobrevive à recarga e pular dispensa também os elementos fut
   assert.ok(reload.pending('make').includes('run'));
   reload.skip();
   assert.deepEqual(reload.pending('run'), []);
-  assert.deepEqual(tipSession(storage).pending('inspect'), []);
-  assert.ok(tipSession(tab()).pending('inspect').includes('objective'));
+  assert.deepEqual(tipSession(storage).pending('modify'), []);
+  assert.ok(tipSession(tab()).pending('modify').includes('objective'));
 });
 
 test('os textos estão disponíveis em todos os idiomas e a ajuda tolera armazenamento bloqueado', () => {
@@ -63,7 +62,7 @@ test('os textos estão disponíveis em todos os idiomas e a ajuda tolera armazen
     getItem() { throw new Error('blocked'); },
     setItem() { throw new Error('blocked'); }
   });
-  for (const mode of ['investigate', 'predict', 'run', 'inspect', 'modify', 'make']) {
+  for (const mode of ['investigate', 'predict', 'run', 'modify', 'make']) {
     for (const id of complete(session, mode)) {
       for (const ui of Object.values(interfaceText)) {
         assert.equal(ui.tips[id].length, 2);

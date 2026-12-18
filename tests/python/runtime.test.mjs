@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Worker } from 'node:worker_threads';
+import { route } from '../../src/core/navigation.js';
+import { editRegion } from '../../src/editor/permissions.js';
 import { Runtime } from '../../src/python/runtime.js';
+import { verifyOutput } from '../../src/core/verification.js';
 
 globalThis.Worker = class WorkerAdapter extends Worker {
   constructor(url) {
@@ -52,9 +55,63 @@ test('execução contínua com entradas consecutivas e chamada de função', asy
   assert.equal(output(events), 'Maçã Lúcia\n');
 });
 
-test('a previsão usa o resultado literal do Python', async () => {
-  const events = await play('nome = input("Seu nome?")\nprint("Muito prazer, nome")', ['Eva']);
-  assert.equal(output(events), 'Muito prazer, nome\n');
+test('1.2 repete a pergunta e permite alterar apenas o segundo print', async () => {
+  const { phase, world } = route[1];
+  for (const text of Object.values(world.texts)) {
+    const original = text[phase.source];
+    const [first, second] = original.split('\n');
+    assert.equal(first, second);
+    const field = editRegion('investigate', original, phase.editableLine);
+    assert.equal(field.line, 1);
+    const echoed = output(await play(original));
+    assert.equal(echoed, (field.value + '\n').repeat(2));
+    assert.equal(phase.evaluate({ output: echoed }).ok, false);
+    for (const reply of [' ', 'A lanterna!']) {
+      const code = field.source(reply);
+      assert.equal(code.split('\n')[0], first);
+      const events = await play(code);
+      assert.deepEqual(lines(events), [1, 2]);
+      assert.equal(output(events), field.value + '\n' + reply + '\n');
+      assert.equal(phase.evaluate({ output: output(events) }).ok, Boolean(reply.trim()));
+    }
+  }
+});
+
+test('1.3 confere a previsão com a saída real da fase nos dois idiomas', async () => {
+  const { phase, world } = route[2];
+  for (const text of Object.values(world.texts)) {
+    const code = text[phase.source];
+    assert.equal(editRegion('predict', code), null);
+    assert.equal(new Set([text.code, text.echo, code, text.crossing]).size, 4);
+    const events = await play(code);
+    assert.deepEqual(lines(events), [1, 2]);
+    const correct = text.choices.filter(prediction => phase.evaluate({ prediction, output: output(events) }).correct);
+    assert.deepEqual(correct.map(item => item.id), ['value']);
+  }
+});
+
+test('1.4 verifica os dois valores também com outra pista, sem exigir uma solução única', async () => {
+  const { phase, world } = route[3];
+  for (const [lang, text] of Object.entries(world.texts)) {
+    const region = editRegion('modify', text[phase.source], phase.editableLine);
+    const variables = lang === 'en' ? ['clue', 'path'] : ['pista', 'caminho'];
+    const [clue, path] = variables;
+    for (const [solution, expected] of [
+      [region.value, false],
+      ['print("' + text.direction + '")', false],
+      ['print(' + clue + ', ' + path + ')', true],
+      ['msg = ' + clue + ' + " " + ' + path + '\nprint(msg)', true]
+    ]) {
+      const code = region.source(solution);
+      const events = await play(code);
+      assert.equal(events.at(-1).type, 'done');
+      const result = phase.evaluate({ code, output: output(events) }, text);
+      const valid = result.check
+        ? await new Promise(resolve => verifyOutput(result.check, resolve))
+        : result.ok;
+      assert.equal(valid, expected, solution);
+    }
+  }
 });
 
 test('o destaque segue o corpo do laço', async () => {

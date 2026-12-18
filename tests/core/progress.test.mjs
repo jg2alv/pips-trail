@@ -46,10 +46,12 @@ test('a escolha de previsão e o progresso voltam em uma visita posterior', () =
   assert.doesNotThrow(()=> saveProgress(data, {setItem(){throw new Error()}}));
 });
 
-test('investigar o erro e corrigir a fala são atividades distintas', () => {
-  const {phase}=route[3];
-  const attempt = {answers:['Bia'],afterInput:'Oi, Bia'};
-  assert.equal(phase.evaluate({...attempt,mode:'inspect'}).ok,false);
-  assert.equal(phase.evaluate({...attempt,mode:'modify'}).checkName,true);
-  assert.equal(phase.evaluate({...attempt,mode:'modify',afterInput:'nome'}).ok,false);
+test('a correção abre em Modificar com as duas partes da pista protegidas', () => {
+  const { phase, world } = route[3];
+  assert.deepEqual(phase.stages, ['modify']);
+  assert.equal(phase.editableLine, 3);
+  for (const text of Object.values(world.texts)) {
+    assert.equal(phase.evaluate({ code: text.crossing, output: '' }, text).ok, false);
+    assert.ok(text.crossing.includes(text.choices.find(item => item.id === 'value').label));
+  }
 });
