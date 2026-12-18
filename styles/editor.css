@@ -81,8 +81,9 @@
 }
 .py-locked .py-placeholder { visibility: hidden; }
 .py-no.py-future, .py-future .py-text,
-.py-locked .py-no:not(.py-current, .py-past),
-.py-locked .py-line:not(.py-current, .py-past) .py-text { opacity: .58; }
+.py-no.py-fixed:not(.py-current), .py-fixed:not(.py-current) .py-text,
+.py-locked:not(.py-modify) .py-no:not(.py-current, .py-past),
+.py-locked:not(.py-modify) .py-line:not(.py-current, .py-past) .py-text { opacity: .58; }
 
 .py-line.py-current { background: linear-gradient(90deg, #b67e2363, #c89e3867); }
 .py-no.py-current { background-color: #ae76253f; }
@@ -148,8 +149,8 @@
 }
 .python-editor:not(.py-locked) .py-editable {
   box-shadow: inset calc(3 * var(--u)) 0 #68cece99;
-  background-color: #32777c21;
 }
+.python-editor:not(.py-locked, .py-modify) .py-editable { background-color: #32777c21; }
 .python-editor:focus-within .py-editable:not(.py-error, .py-current) {
   box-shadow: inset calc(3 * var(--u)) 0 var(--py-mint);
 }
