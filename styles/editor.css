@@ -73,6 +73,13 @@
 .py-string { color: var(--py-mint); }
 .py-number { color: #ffcd96; }
 .py-comment { color: #a1b2ca; }
+.py-placeholder {
+  color: #95aac3;
+  user-select: none;
+  pointer-events: none;
+  text-shadow: none;
+}
+.py-locked .py-placeholder { visibility: hidden; }
 .py-no.py-future, .py-future .py-text,
 .py-locked .py-no:not(.py-current, .py-past),
 .py-locked .py-line:not(.py-current, .py-past) .py-text { opacity: .58; }

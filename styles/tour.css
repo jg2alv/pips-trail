@@ -1,0 +1,79 @@
+/* O diálogo nativo mantém o teclado e os cliques dentro da dica. */
+#tour {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: inherit;
+}
+#tour::backdrop { background: transparent; }
+#tour-spot {
+  position: absolute;
+  border: 2px solid #ffda89;
+  border-radius: 12px;
+  box-shadow: 0 0 0 200vmax #040e20a3;
+  pointer-events: none;
+}
+#tour[data-tip="language"] #tour-spot { border-color: transparent; }
+#tour-card {
+  --surface: #192c48;
+  --edge: #7696b8;
+  position: absolute;
+  font-size: clamp(15px, 23 * var(--u), 20px);
+  width: min(22em, 100% - 24px);
+  padding: 1.1em 1.25em 1em;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 1em;
+  box-shadow: 0 6px 22px #03081475, inset 0 1px 1px #adcff129;
+}
+#tour-card::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--surface);
+  border: solid var(--edge);
+  border-width: 1px 0 0 1px;
+  transform: translate(-50%, -50%) rotate(var(--angle));
+}
+#tour-card[data-side="below"]::before { left: var(--anchor-x); top: 0; --angle: 45deg; }
+#tour-card[data-side="above"]::before { left: var(--anchor-x); top: 100%; --angle: 225deg; }
+#tour-card[data-side="left"]::before { top: var(--anchor-y); left: 100%; --angle: 135deg; }
+#tour-card[data-side="right"]::before { top: var(--anchor-y); left: 0; --angle: -45deg; }
+.tour-count {
+  display: flex;
+  align-items: center;
+  gap: .42em;
+  font-weight: 800;
+  font-size: .91em;
+  color: #ffda89;
+}
+.tour-count svg {
+  width: 1.28em; height: 1.28em; fill: none;
+  stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+#tour-title { font-weight: 800; margin: .42em 0 .25em; font-size: 1.32em; line-height: 1.16; color: var(--cream); }
+#tour-copy { line-height: 1.4; color: #eef3fd; font-weight: 500; }
+.tour-actions { display: flex; align-items: center; justify-content: space-between; gap: .55em; margin-top: 1em; }
+.tour-actions button { border-radius: .68em; min-height: max(40px, 2.6em); font-weight: 750; }
+#tour-skip { color: #c7d7ee; padding: 0 .5em; margin-left: -.5em; }
+#tour-skip:hover { background: #ffffff0e; color: white; }
+#tour-next { background: #ffe8b8; color: #122237; padding: .5em .9em; gap: .55em; text-shadow: none; }
+#tour-next:focus-visible { outline-color: transparent; }
+#tour-next:hover, #tour-next:focus-visible { background: #fff1d2; }
+#tour-next svg { width: 1.08em; height: 1.08em; }
+@media (max-height: 450px), (max-width: 340px) {
+  #tour-card { font-size: 14px; padding: .8em 1em; }
+  .tour-actions { margin-top: .55em; }
+}
+@media (max-height: 260px) {
+  #tour-card { max-height: calc(100% - 24px); overflow-y: auto; }
+}
